@@ -1,0 +1,59 @@
+---
+/**
+ * "Kontakt os i dag" – mørkt bånd med telefon, e-mail og knap (som i designet).
+ */
+import Icon from './Icon.astro';
+import { site, phoneHref, emailHref, withBase } from '../config/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+  /** Knap til højre */
+  button?: { label: string; href: string };
+  class?: string;
+}
+
+const {
+  title = 'Kontakt os i dag',
+  text = 'Vi står klar til at hjælpe – uanset om du har brug for en vikar, vil høre mere om vores løsninger eller ønsker et samarbejde.',
+  button = { label: 'Kontakt os', href: '/kontakt' },
+  class: className = 'py-12 sm:py-16',
+} = Astro.props;
+---
+
+<section class={className} aria-label={title}>
+  <div class="container-page">
+    <div
+      class="grid items-center gap-8 rounded-2xl bg-pine-800 px-6 py-8 text-white sm:px-10 lg:grid-cols-[1fr_auto_auto] lg:gap-10"
+      data-reveal
+    >
+      <div class="flex items-start gap-5">
+        <span class="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white">
+          <Icon name="phone" class="size-6" />
+        </span>
+        <div>
+          <h2 class="text-2xl font-bold text-white sm:text-[1.75rem]">{title}</h2>
+          <p class="mt-1.5 max-w-xl leading-snug text-white/80">{text}</p>
+        </div>
+      </div>
+      <ul class="space-y-2.5 border-white/15 lg:border-l lg:pl-10">
+        <li>
+          <a href={phoneHref} class="inline-flex items-center gap-3 font-semibold text-white hover:text-brand-200">
+            <Icon name="phone" class="size-5 text-brand-300" />
+            {site.phones.join(' / ')}
+          </a>
+        </li>
+        <li>
+          <a href={emailHref} class="inline-flex items-center gap-3 text-white/90 hover:text-white">
+            <Icon name="mail" class="size-5 text-brand-300" />
+            {site.email}
+          </a>
+        </li>
+      </ul>
+      <a href={withBase(button.href)} class="btn btn-light justify-self-start lg:justify-self-end">
+        {button.label}
+        <Icon name="arrowRight" class="size-4" />
+      </a>
+    </div>
+  </div>
+</section>

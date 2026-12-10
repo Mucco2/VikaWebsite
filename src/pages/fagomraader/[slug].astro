@@ -1,0 +1,255 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+import Checklist from '../../components/Checklist.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { site, areas, phoneHref, withBase, type Area } from '../../config/site';
+
+export const getStaticPaths = (() =>
+  areas.map((area, index) => ({ params: { slug: area.slug }, props: { area, index } }))) satisfies GetStaticPaths;
+
+interface Props {
+  area: Area;
+  index: number;
+}
+
+const { area, index } = Astro.props;
+const number = index + 1;
+const prev = areas[index - 1];
+const next = areas[index + 1];
+
+const pageUrl = new URL(withBase(`/fagomraader/${area.slug}`), Astro.site ?? site.url).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: `Vikarer – ${area.title}`,
+      serviceType: 'Vikarbureau',
+      description: area.metaDescription,
+      url: pageUrl,
+      areaServed: { '@type': 'Country', name: 'Danmark' },
+      provider: { '@type': 'EmploymentAgency', name: site.name, url: new URL(withBase('/'), Astro.site ?? site.url).href },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { name: 'Forside', path: '/' },
+        { name: 'Vores fagområder', path: '/fagomraader' },
+        { name: area.title, path: `/fagomraader/${area.slug}` },
+      ].map((crumb, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: crumb.name,
+        item: new URL(withBase(crumb.path), Astro.site ?? site.url).href,
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={area.title} description={area.metaDescription} image={area.image} schema={schema}>
+  <PageHero
+    as="p"
+    title="Vores fagområder"
+    text="Vi dækker en bred vifte af social- og sundhedsfaglige indsatser – fra dagtilbud til ældreområdet."
+    image="hjerte"
+    imageAlt=""
+  />
+
+  <section class="bg-mist py-10 sm:py-14">
+    <div class="container-page grid gap-8 lg:grid-cols-12 lg:gap-8">
+      <!-- Menu med fagområder -->
+      <nav aria-label="Fagområder" class="order-2 lg:order-1 lg:col-span-4 xl:col-span-3">
+        <p class="mb-3 font-bold text-ink lg:hidden">Se også vores andre fagområder</p>
+        <ul class="space-y-2.5 lg:sticky lg:top-28">
+          {
+            areas.map((a, i) => {
+              const current = a.slug === area.slug;
+              return (
+                <li>
+                  <a
+                    href={withBase(`/fagomraader/${a.slug}`)}
+                    aria-current={current ? 'page' : undefined}
+                    class:list={[
+                      'group flex items-center gap-3 rounded-xl px-4 py-3 font-bold shadow-soft ring-1 transition-colors',
+                      current
+                        ? 'bg-brand-700 text-white ring-brand-700'
+                        : 'bg-white text-ink ring-line hover:bg-mint hover:ring-brand-200',
+                    ]}
+                  >
+                    <Icon
+                      name={a.icon}
+                      class:list={['size-7 shrink-0', current ? 'text-white' : 'text-brand-700']}
+                      strokeWidth={1.6}
+                    />
+                    <span class="flex-1 leading-snug">
+                      {i + 1}. {a.title}
+                    </span>
+                    <Icon
+                      name="chevronRight"
+                      class:list={['size-4 shrink-0', current ? 'text-white' : 'text-muted group-hover:text-brand-700']}
+                      strokeWidth={2}
+                    />
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+
+      <!-- Indhold -->
+      <div class="order-1 space-y-6 lg:order-2 lg:col-span-8 xl:col-span-9">
+        <article class="card p-6 sm:p-8" data-reveal>
+          <header class="flex items-center gap-4">
+            <span class="inline-flex size-14 shrink-0 items-center justify-center rounded-xl bg-mint text-brand-700 ring-1 ring-brand-100">
+              <Icon name={area.icon} class="size-8" strokeWidth={1.5} />
+            </span>
+            <h1 class="rule text-[1.6rem] leading-tight font-bold sm:text-[2rem]">{number}. {area.title}</h1>
+          </header>
+
+          <div class="mt-7 grid gap-7 md:grid-cols-2 md:gap-8">
+            <div class="prose-text space-y-4 text-[1.08rem]">
+              <p class="font-semibold text-ink">{area.lead}</p>
+              {area.body.map((p) => <p>{p}</p>)}
+            </div>
+            <div>
+              <Img
+                name={area.image}
+                alt={area.imageAlt}
+                priority
+                class="aspect-[4/3] w-full rounded-xl object-cover"
+                sizes="(min-width: 1216px) 420px, (min-width: 768px) 45vw, 100vw"
+                widths={[480, 720, 960, 1280]}
+              />
+            </div>
+          </div>
+
+          <!-- Relevant lovgivning -->
+          <section class="relative mt-8 overflow-hidden rounded-xl bg-mint p-6 ring-1 ring-brand-100 sm:p-7" aria-labelledby="lov-titel">
+            <h2 id="lov-titel" class="flex items-center gap-3 text-xl font-bold">
+              <Icon name="gavel" class="size-6 text-ink" strokeWidth={1.8} />
+              Relevant lovgivning
+            </h2>
+            <ul class="relative z-10 mt-4 space-y-2.5 sm:max-w-[78%]">
+              {
+                area.laws.map((law) => (
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white">
+                      <Icon name="check" class="size-3" strokeWidth={3.2} />
+                    </span>
+                    <span class="text-ink">
+                      <strong class="font-semibold">{law.ref}</strong> – {law.text}.
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+            <!-- Dekorativ illustration: lovbøger med § -->
+            <svg
+              class="pointer-events-none absolute right-5 bottom-4 hidden h-28 w-32 text-brand-400 sm:block"
+              viewBox="0 0 128 112"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <rect x="10" y="80" width="108" height="22" rx="5" fill="#ffffff" />
+              <path d="M10 91h108M24 80v22" />
+              <rect x="18" y="58" width="96" height="22" rx="5" fill="#ffffff" />
+              <path d="M18 69h96M32 58v22" />
+              <rect x="38" y="6" width="56" height="52" rx="8" fill="#ffffff" />
+              <text
+                x="66"
+                y="45"
+                text-anchor="middle"
+                font-size="38"
+                font-weight="700"
+                fill="currentColor"
+                stroke="none"
+                font-family="inherit">§</text
+              >
+            </svg>
+          </section>
+          <p class="mt-3 text-sm text-muted">
+            Lovhenvisningerne er vejledende. Den gældende lovtekst finder du på{' '}
+            <a href="https://www.retsinformation.dk" rel="noopener" class="text-link font-medium">retsinformation.dk</a>.
+          </p>
+        </article>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <section class="card p-6 sm:p-7" aria-labelledby="opgaver-titel" data-reveal>
+            <h2 id="opgaver-titel" class="text-xl font-bold">Det kan vores vikarer hjælpe med</h2>
+            <Checklist items={area.tasks} class="mt-5" />
+          </section>
+          <section class="card p-6 sm:p-7" aria-labelledby="steder-titel" data-reveal>
+            <h2 id="steder-titel" class="text-xl font-bold">Vi leverer vikarer til</h2>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {area.workplaces.map((w) => <li class="rounded-lg bg-mint px-3.5 py-1.5 font-semibold text-brand-800">{w}</li>)}
+            </ul>
+          </section>
+        </div>
+
+        <aside class="flex flex-col gap-6 rounded-xl bg-pine-800 p-6 text-white sm:p-8 md:flex-row md:items-center md:justify-between" data-reveal>
+          <div>
+            <h2 class="text-2xl font-bold text-white">Mangler I en vikar?</h2>
+            <p class="mt-1.5 max-w-lg leading-snug text-white/80">
+              Fortæl os om jeres behov inden for {area.title.toLowerCase()} – så finder vi den rette vikar.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <a href={withBase('/bestil-vikar')} class="btn btn-light">
+              <Icon name="calendarDays" class="size-5" />
+              Bestil en vikar
+            </a>
+            <a href={phoneHref} class="btn text-white ring-1 ring-white/40 ring-inset hover:bg-white/10">
+              <Icon name="phone" class="size-4" />
+              {site.phone}
+            </a>
+          </div>
+        </aside>
+
+        <nav aria-label="Forrige og næste fagområde" class="grid gap-4 sm:grid-cols-2">
+          {
+            prev ? (
+              <a
+                href={withBase(`/fagomraader/${prev.slug}`)}
+                class="group flex items-center gap-3 rounded-xl bg-white p-4 ring-1 ring-line transition-colors hover:ring-brand-300"
+              >
+                <Icon name="arrowLeft" class="size-5 text-brand-600 transition-transform group-hover:-translate-x-0.5" />
+                <span>
+                  <span class="block text-sm text-muted">Forrige</span>
+                  <span class="font-bold">{prev.title}</span>
+                </span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+          {
+            next && (
+              <a
+                href={withBase(`/fagomraader/${next.slug}`)}
+                class="group flex items-center justify-end gap-3 rounded-xl bg-white p-4 text-right ring-1 ring-line transition-colors hover:ring-brand-300"
+              >
+                <span>
+                  <span class="block text-sm text-muted">Næste</span>
+                  <span class="font-bold">{next.title}</span>
+                </span>
+                <Icon name="arrowRight" class="size-5 text-brand-600 transition-transform group-hover:translate-x-0.5" />
+              </a>
+            )
+          }
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand class="py-14 sm:py-20" />
+</BaseLayout>

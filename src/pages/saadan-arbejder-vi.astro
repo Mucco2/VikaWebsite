@@ -2,22 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import Img from '../components/Img.astro';
 import Checklist from '../components/Checklist.astro';
-import VideoPlayer from '../components/VideoPlayer.astro';
 import FaqList from '../components/FaqList.astro';
-import ContactSection from '../components/ContactSection.astro';
-import { faqs, media, withBase } from '../config/site';
+import ContactBand from '../components/ContactBand.astro';
+import { faqs, withBase } from '../config/site';
 import type { IconName } from '../lib/icons';
 
 const process: { title: string; text: string }[] = [
   {
     title: 'I kontakter os',
-    text: 'Ring eller book online. Ved akut behov er telefonen hurtigst – vi tager den tidligt om morgenen.',
+    text: 'Ring eller send en forespørgsel. Vi har åbent døgnet rundt, og ved akut behov er telefonen hurtigst.',
   },
   {
     title: 'Vi afklarer behovet',
-    text: 'Vi spørger ind til målgruppe, mødetider, opgaver og særlige hensyn. Kender vi jer i forvejen, går det ekstra hurtigt.',
+    text: 'Vi spørger ind til målgruppe, vagttider, opgaver og særlige hensyn. Kender vi jer i forvejen, går det ekstra hurtigt.',
   },
   {
     title: 'Vi finder den rette vikar',
@@ -34,24 +32,24 @@ const process: { title: string; text: string }[] = [
 ];
 
 const handover = [
-  'Dagens struktur og mødetider',
-  'Børn, elever eller borgere med særlige behov',
-  'Aftaler om allergier, medicin og afhentning',
-  'Hvem vikaren kan spørge i løbet af dagen',
-  'Jeres pædagogiske tilgang og vigtigste regler',
+  'Dagens struktur og vagttider',
+  'Borgere, beboere eller børn med særlige behov',
+  'Aftaler om medicin, allergier og særlige hensyn',
+  'Hvem vikaren kan spørge i løbet af vagten',
+  'Jeres faglige tilgang, metoder og dokumentationspraksis',
 ];
 
 const agreements: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'zap', title: 'Akut hjælp', text: 'Når en kollega melder sig syg samme morgen. Ring, så finder vi en vikar hurtigst muligt.' },
-  { icon: 'calendar', title: 'Enkeltdage og korte forløb', text: 'Ferie, kurser, personaledage og travle perioder – fra få timer til flere uger.' },
+  { icon: 'zap', title: 'Akut hjælp', text: 'Når en kollega melder sig syg samme dag. Ring døgnet rundt, så finder vi en vikar hurtigst muligt.' },
+  { icon: 'calendarDays', title: 'Enkeltvagter', text: 'Dag-, aften-, nat- og weekendvagter – ved sygdom, ferie, kurser og travle perioder.' },
   { icon: 'repeat', title: 'Længere vikariater', text: 'Barsel, langtidssygdom og ledige stillinger – med den samme vikar hele vejen.' },
-  { icon: 'fileCheck', title: 'Faste aftaler', text: 'For institutioner og kommuner, der ønsker en fast samarbejdspartner og klare rammer.' },
+  { icon: 'fileCheck', title: 'Faste aftaler', text: 'For tilbud og kommuner, der ønsker en fast samarbejdspartner og klare rammer.' },
 ];
 
 const quality = [
   'Personlig samtale med alle vikarer',
   'Referencer fra tidligere arbejdsgivere',
-  'Børneattest på alle, der arbejder med børn og unge',
+  'Børne- og straffeattest, når opgaven kræver det',
   'Introduktion til arbejdet som vikar hos os',
   'Løbende opfølgning med jer og vikaren',
 ];
@@ -59,19 +57,18 @@ const quality = [
 
 <BaseLayout
   title="Sådan arbejder vi"
-  description="Sådan finder vi den rette pædagogiske vikar: afklaring, matchning, overlevering og opfølgning. Akut hjælp, korte forløb, længere vikariater og faste aftaler."
-  image="saadan-telefon"
+  description="Sådan finder vi den rette vikar til social- og sundhedsområdet: afklaring, matchning, overlevering og opfølgning. Akut hjælp, enkeltvagter, længere vikariater og faste aftaler."
+  image="samtale"
 >
   <PageHero
-    eyebrow="Sådan arbejder vi"
-    title="En god vikar starter med en god forberedelse"
-    text="Vi bruger tid på at forstå jeres hverdag, så vikaren kan bidrage fra første time. Her kan I se, hvordan et forløb ser ud – fra opkald til opfølgning."
-    image="saadan-telefon"
-    imageAlt="Smilende medarbejder, der taler i telefon og tager noter ved et skrivebord"
+    title="Sådan arbejder vi"
+    text="Vi bruger tid på at forstå jeres hverdag, så vikaren kan bidrage fra første time. Her kan I se, hvordan et forløb ser ud – fra henvendelse til opfølgning."
+    image="samtale"
+    imageAlt="To fagpersoner i samtale ved et mødebord"
   >
-    <a href={withBase('/book-vikar')} class="btn btn-primary mt-9">
-      Book en vikar
-      <Icon name="arrowRight" class="size-4" />
+    <a href={withBase('/bestil-vikar')} class="btn btn-primary mt-8 self-start">
+      <Icon name="calendarDays" class="size-5" />
+      Bestil en vikar
     </a>
   </PageHero>
 
@@ -79,21 +76,20 @@ const quality = [
   <section class="section" aria-labelledby="forloeb-titel">
     <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-4" data-reveal>
-        <p class="eyebrow">Forløbet</p>
-        <h2 id="forloeb-titel" class="h2 mt-3">Fem trin – ét opkald</h2>
-        <p class="lead mt-5">I skal kun ringe én gang. Vi klarer resten og holder jer orienteret undervejs.</p>
+        <h2 id="forloeb-titel" class="h2 rule">Fem trin – én henvendelse</h2>
+        <p class="lead mt-5">I skal kun kontakte os én gang. Vi klarer resten og holder jer orienteret undervejs.</p>
       </div>
       <ol class="relative lg:col-span-8">
         {
           process.map((step, i) => (
             <li class="relative flex gap-6 pb-10 last:pb-0" data-reveal>
-              {i < process.length - 1 && <span class="absolute top-12 bottom-0 left-6 w-px bg-line" aria-hidden="true" />}
-              <span class="relative inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-600 text-base font-bold text-white">
+              {i < process.length - 1 && <span class="absolute top-12 bottom-0 left-6 w-[3px] rounded-full bg-brand-100" aria-hidden="true" />}
+              <span class="relative inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-600 text-lg font-bold text-white">
                 {i + 1}
               </span>
               <div class="pt-2.5">
                 <h3 class="h3">{step.title}</h3>
-                <p class="prose-text mt-2 max-w-xl">{step.text}</p>
+                <p class="prose-text mt-1.5 max-w-xl">{step.text}</p>
               </div>
             </li>
           ))
@@ -103,26 +99,21 @@ const quality = [
   </section>
 
   <!-- Overlevering -->
-  <section class="section border-y border-line bg-white" aria-labelledby="overlevering-titel">
+  <section class="bg-mist py-16 sm:py-24" aria-labelledby="overlevering-titel">
     <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
       <div data-reveal>
-        <Img
-          name="saadan-overlevering"
-          alt="To kolleger, der taler sammen over en kop kaffe i et personalerum"
-          class="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft"
-          sizes="(min-width: 1152px) 540px, (min-width: 1024px) 50vw, 100vw"
-        />
-      </div>
-      <div data-reveal>
-        <p class="eyebrow">Overlevering</p>
-        <h2 id="overlevering-titel" class="h2 mt-3">En god overlevering gør hele forskellen</h2>
+        <h2 id="overlevering-titel" class="h2 rule">En god overlevering gør hele forskellen</h2>
         <p class="lead mt-5">
-          De første minutter betyder meget. Vi sørger for, at vikaren kender det vigtigste, før dagen går i gang – fx:
+          De første minutter af en vagt betyder meget – for vikaren og for de mennesker, vikaren skal være der for. Vi
+          sørger for, at vikaren kender det vigtigste, før vagten går i gang.
         </p>
-        <Checklist items={handover} class="mt-8" />
-        <a href={withBase('/viden/tjekliste-til-vikaren')} class="text-link mt-8 inline-block text-[0.95rem]">
+        <a href={withBase('/viden/tjekliste-til-vikaren')} class="text-link mt-6 inline-block">
           Hent inspiration i vores tjekliste
         </a>
+      </div>
+      <div class="card p-7 sm:p-9" data-reveal>
+        <h3 class="h3">Det sørger vi for, at vikaren kender</h3>
+        <Checklist items={handover} class="mt-6" />
       </div>
     </div>
   </section>
@@ -131,19 +122,18 @@ const quality = [
   <section class="section" aria-labelledby="aftaler-titel">
     <div class="container-page">
       <div class="max-w-2xl" data-reveal>
-        <p class="eyebrow">Aftaleformer</p>
-        <h2 id="aftaler-titel" class="h2 mt-3">Hjælp, der passer til situationen</h2>
-        <p class="lead mt-5">Fra et akut opkald kl. 6.30 til en fast samarbejdsaftale med hele kommunen.</p>
+        <h2 id="aftaler-titel" class="h2 rule">Hjælp, der passer til situationen</h2>
+        <p class="lead mt-5">Fra et akut opkald midt om natten til en fast samarbejdsaftale med hele kommunen.</p>
       </div>
       <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
           agreements.map((item) => (
             <li class="card p-7" data-reveal>
               <span class="icon-tile">
-                <Icon name={item.icon} />
+                <Icon name={item.icon} class="size-6" strokeWidth={1.6} />
               </span>
-              <h3 class="h3 mt-6">{item.title}</h3>
-              <p class="prose-text mt-3 text-[0.95rem]">{item.text}</p>
+              <h3 class="h3 mt-5">{item.title}</h3>
+              <p class="prose-text mt-2">{item.text}</p>
             </li>
           ))
         }
@@ -151,22 +141,23 @@ const quality = [
     </div>
   </section>
 
-  <!-- Film + kvalitet -->
-  <section class="bg-brand-900 py-20 text-white sm:py-28" aria-labelledby="kvalitet-titel">
-    <div class="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-7" data-reveal>
-        <VideoPlayer video={media.film} poster={media.filmPoster} title={media.filmTitle} duration={media.filmDuration} />
-      </div>
-      <div class="lg:col-span-5" data-reveal>
-        <p class="text-sm font-semibold tracking-wide text-brand-200">Kvalitet</p>
-        <h2 id="kvalitet-titel" class="h2 mt-3">Kvalitet i hvert led</h2>
-        <p class="mt-5 text-lg leading-relaxed text-white/80">Ingen vikar kommer ud hos jer uden at have været igennem vores screening.</p>
-        <ul class="mt-8 space-y-4">
+  <!-- Kvalitet -->
+  <section class="pb-6" aria-labelledby="kvalitet-titel">
+    <div class="container-page">
+      <div class="grid items-center gap-10 rounded-2xl bg-pine-800 px-6 py-12 text-white sm:px-12 lg:grid-cols-2 lg:gap-16" data-reveal>
+        <div>
+          <h2 id="kvalitet-titel" class="h2 text-white">Kvalitet i hvert led</h2>
+          <p class="mt-4 text-lg leading-relaxed text-white/80">
+            Ingen vikar kommer ud hos jer uden at have været igennem vores screening. Vi matcher altid på faglighed,
+            erfaring og målgruppe.
+          </p>
+        </div>
+        <ul class="space-y-3.5">
           {
             quality.map((item) => (
               <li class="flex items-start gap-3">
-                <span class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white/15">
-                  <Icon name="check" class="size-3.5" strokeWidth={2.5} />
+                <span class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-500">
+                  <Icon name="check" class="size-3.5" strokeWidth={3} />
                 </span>
                 <span class="text-white/90">{item}</span>
               </li>
@@ -181,9 +172,8 @@ const quality = [
   <section class="section" aria-labelledby="faq-titel">
     <div class="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-4" data-reveal>
-        <p class="eyebrow">Spørgsmål og svar</p>
-        <h2 id="faq-titel" class="h2 mt-3">Godt at vide</h2>
-        <a href={withBase('/faq')} class="text-link mt-6 inline-block text-[0.95rem]">Se alle spørgsmål</a>
+        <h2 id="faq-titel" class="h2 rule">Godt at vide</h2>
+        <a href={withBase('/faq')} class="text-link mt-6 inline-block">Se alle spørgsmål</a>
       </div>
       <div class="lg:col-span-8" data-reveal>
         <FaqList items={faqs.institutioner} />
@@ -191,5 +181,5 @@ const quality = [
     </div>
   </section>
 
-  <ContactSection />
+  <ContactBand class="pb-16 sm:pb-24" />
 </BaseLayout>

@@ -1,28 +1,47 @@
 @import 'tailwindcss';
 
-/* Farver og skrifttype – ret primærfarven her (brand-600 er den primære) */
+/*
+ * Farver og skrifttype – Social Specialister VIKAR
+ * brand  = den grønne handlingsfarve (knapper, aktive punkter)
+ * pine   = den mørke petroleumsgrønne (logo, mørke bånd, footer)
+ * sage   = den dæmpede grønne fra logoet
+ * mint   = de lyse grønne flader (fliser, bokse)
+ */
 @theme {
-  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --color-brand-50: #f2f7f5;
-  --color-brand-100: #e3eee9;
-  --color-brand-200: #c6dcd3;
-  --color-brand-300: #9cc1b3;
-  --color-brand-400: #6a9d8b;
-  --color-brand-500: #4a8070;
-  --color-brand-600: #2f6b5e;
-  --color-brand-700: #27584d;
-  --color-brand-800: #20463e;
-  --color-brand-900: #1a3832;
+  --color-brand-50: #f3f8ef;
+  --color-brand-100: #e4efdb;
+  --color-brand-200: #cbe1b8;
+  --color-brand-300: #b2d086;
+  --color-brand-400: #8cb75c;
+  --color-brand-500: #5f8f2a;
+  --color-brand-600: #426a12;
+  --color-brand-700: #355710;
+  --color-brand-800: #2a450e;
+  --color-brand-900: #1e320b;
 
-  --color-ink: #1c2321;
-  --color-muted: #5b6360;
-  --color-line: #e6e8e5;
-  --color-canvas: #fafaf8;
+  --color-pine-50: #eef5f3;
+  --color-pine-100: #d5e5e2;
+  --color-pine-200: #a8c8c3;
+  --color-pine-300: #78a7a1;
+  --color-pine-600: #0f5452;
+  --color-pine-700: #0a4748;
+  --color-pine-800: #053b3d;
+  --color-pine-900: #032d2f;
+
+  --color-sage: #6f8f5b;
+  --color-mint: #edf5ea;
+  --color-mist: #f4f8f2;
+
+  --color-ink: #10292c;
+  --color-muted: #4b5b59;
+  --color-line: #dfe7dc;
+  --color-canvas: #fbfcf9;
   --color-danger: #b42318;
 
-  --shadow-soft: 0 1px 2px rgb(16 24 20 / 0.04), 0 10px 30px -14px rgb(16 24 20 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(16 24 20 / 0.04), 0 18px 40px -18px rgb(16 24 20 / 0.2);
+  --shadow-soft: 0 1px 2px rgb(10 40 40 / 0.05), 0 8px 24px -12px rgb(10 40 40 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(10 40 40 / 0.05), 0 18px 40px -18px rgb(10 40 40 / 0.24);
 }
 
 @layer base {
@@ -31,18 +50,24 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-canvas font-sans text-ink antialiased;
+    @apply bg-canvas font-sans text-[1.0625rem] text-ink antialiased;
     text-rendering: optimizeLegibility;
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink;
+  }
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 7rem;
   }
   :focus-visible {
     outline: 2px solid var(--color-brand-600);
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-brand-100);
+    background: var(--color-brand-200);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -53,51 +78,62 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
   }
   .section {
-    @apply py-20 sm:py-28;
+    @apply py-16 sm:py-24;
   }
   .eyebrow {
-    @apply text-sm font-semibold tracking-wide text-brand-600;
+    @apply text-sm font-bold tracking-[0.08em] text-brand-600 uppercase;
   }
   .h1 {
-    @apply text-[2.4rem] leading-[1.08] font-bold tracking-[-0.03em] text-balance sm:text-6xl;
+    @apply text-[2.4rem] leading-[1.06] font-bold tracking-[-0.02em] text-balance sm:text-[3.3rem];
   }
   .h2 {
-    @apply text-3xl leading-tight font-bold tracking-[-0.02em] text-balance sm:text-[2.6rem];
+    @apply text-[1.85rem] leading-[1.12] font-bold tracking-[-0.015em] text-balance sm:text-[2.4rem];
   }
   .h3 {
-    @apply text-lg font-semibold tracking-[-0.01em];
+    @apply text-lg leading-snug font-bold sm:text-xl;
+  }
+  /* Grøn streg under en overskrift */
+  .rule::after {
+    content: '';
+    @apply mt-3 block h-[3px] w-16 rounded-full bg-brand-500;
+  }
+  .rule-center::after {
+    @apply mx-auto;
   }
   .lead {
-    @apply text-lg leading-relaxed text-pretty text-muted sm:text-xl;
+    @apply text-lg leading-relaxed text-pretty text-muted sm:text-[1.2rem];
   }
   .prose-text {
     @apply leading-relaxed text-pretty text-muted;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[1rem] leading-tight font-semibold transition-colors duration-200;
   }
   .btn-primary {
-    @apply bg-brand-600 text-white hover:bg-brand-700;
+    @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700;
   }
-  .btn-secondary {
-    @apply bg-white text-ink ring-1 ring-line ring-inset hover:text-brand-700 hover:ring-brand-300;
+  .btn-outline {
+    @apply bg-white text-ink ring-1 ring-pine-800/30 ring-inset hover:text-brand-700 hover:ring-brand-600;
+  }
+  .btn-light {
+    @apply bg-[#eef3e4] text-pine-800 hover:bg-white;
   }
   .btn-sm {
-    @apply px-5 py-2.5 text-sm;
+    @apply px-4 py-2.5 text-[0.95rem];
   }
 
   .card {
-    @apply rounded-2xl bg-white shadow-soft ring-1 ring-line;
+    @apply rounded-xl bg-white shadow-soft ring-1 ring-line;
   }
   .icon-tile {
-    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600;
+    @apply inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-mint text-brand-700;
   }
   .text-link {
-    @apply font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-brand-600;
+    @apply font-semibold text-brand-600 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-brand-600;
   }
 
   /* Lange tekster, fx privatlivspolitik */
@@ -108,33 +144,33 @@
     @apply mt-5;
   }
   .legal h2 {
-    @apply mt-14 text-2xl font-bold tracking-[-0.02em] text-ink;
+    @apply mt-14 text-2xl font-bold tracking-[-0.01em] text-ink;
   }
   .legal h3 {
     @apply mt-8 text-lg font-semibold text-ink;
   }
   .legal ul {
-    @apply list-disc space-y-2 pl-5 marker:text-brand-400;
+    @apply list-disc space-y-2 pl-5 marker:text-brand-500;
   }
   .legal strong {
     @apply font-semibold text-ink;
   }
   .legal a {
-    @apply font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-600;
+    @apply font-medium text-brand-600 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600;
   }
 
   /* Artikler (Markdown i src/content/viden/) */
   .prose-article {
-    @apply text-[1.075rem] leading-[1.8] text-pretty text-muted;
+    @apply text-[1.125rem] leading-[1.75] text-pretty text-muted;
   }
   .prose-article > * + * {
     @apply mt-6;
   }
   .prose-article h2 {
-    @apply mt-14 text-2xl leading-tight font-bold tracking-[-0.02em] text-balance text-ink sm:text-[1.7rem];
+    @apply mt-14 text-2xl leading-tight font-bold tracking-[-0.01em] text-balance text-ink sm:text-[1.8rem];
   }
   .prose-article h3 {
-    @apply mt-10 text-xl font-semibold tracking-[-0.01em] text-ink;
+    @apply mt-10 text-xl font-semibold text-ink;
   }
   .prose-article h2 + *,
   .prose-article h3 + * {
@@ -144,10 +180,10 @@
     @apply font-semibold text-ink;
   }
   .prose-article a {
-    @apply font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-600;
+    @apply font-semibold text-brand-600 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600;
   }
   .prose-article ul {
-    @apply list-disc space-y-2.5 pl-6 marker:text-brand-400;
+    @apply list-disc space-y-2.5 pl-6 marker:text-brand-500;
   }
   .prose-article ol {
     @apply list-decimal space-y-2.5 pl-6 marker:font-semibold marker:text-brand-600;
@@ -156,7 +192,7 @@
     @apply pl-1.5;
   }
   .prose-article blockquote {
-    @apply rounded-2xl border-l-4 border-brand-400 bg-brand-50 px-6 py-5 text-lg text-ink;
+    @apply rounded-xl border-l-4 border-brand-400 bg-mint px-6 py-5 text-lg text-ink;
   }
   .prose-article hr {
     @apply my-12 border-line;
@@ -164,20 +200,42 @@
 
   /* Formularer */
   .field-label {
-    @apply mb-2 block text-sm font-semibold text-ink;
+    @apply mb-1.5 block text-[0.95rem] font-semibold text-ink;
   }
   .field-input {
-    @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink transition-colors outline-none placeholder:text-muted/60 hover:border-brand-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-100;
+    @apply block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-base text-ink transition-colors outline-none placeholder:text-muted/70 hover:border-brand-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-100;
   }
   .field-input[aria-invalid='true'] {
     @apply border-danger focus:ring-red-100;
   }
   .field-error {
-    @apply mt-2 text-sm font-medium text-danger;
+    @apply mt-1.5 text-sm font-medium text-danger;
   }
   .field-hint {
-    @apply mt-2 text-sm text-muted;
+    @apply mt-1.5 text-sm text-muted;
   }
+}
+
+/*
+ * Topbilleder med den grønne bue (som i designet).
+ * Billedet går helt ud til højre kant, og venstre kant er buet.
+ * Den lyse ring er afstanden, den grønne er buen.
+ */
+@media (min-width: 1024px) {
+  .hero-arc {
+    border-top-left-radius: 30% 50%;
+    border-bottom-left-radius: 30% 50%;
+    box-shadow:
+      0 0 0 7px #ffffff,
+      0 0 0 19px var(--color-brand-300);
+  }
+}
+
+/* Rundt billede med grøn bue (Om os → Vores tilgang) */
+.circle-arc {
+  box-shadow:
+    0 0 0 8px #ffffff,
+    0 0 0 18px var(--color-brand-300);
 }
 
 /* Blød fade-in ved scroll (kun når JS er slået til, og brugeren ikke har bedt om reduceret bevægelse) */

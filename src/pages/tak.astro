@@ -4,8 +4,8 @@ import Icon from '../components/Icon.astro';
 import { site, phoneHref, withBase } from '../config/site';
 
 const links = [
+  { icon: 'layers', title: 'Vores fagområder', href: '/fagomraader' },
   { icon: 'compass', title: 'Sådan arbejder vi', href: '/saadan-arbejder-vi' },
-  { icon: 'bookOpen', title: 'Viden og gode råd', href: '/viden' },
   { icon: 'message', title: 'Spørgsmål og svar', href: '/faq' },
 ] as const;
 ---
@@ -14,27 +14,27 @@ const links = [
   <section class="container-page flex min-h-[60vh] items-center py-20">
     <div class="mx-auto max-w-xl text-center" data-reveal>
       <span class="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-brand-600 text-white">
-        <Icon name="check" class="size-8" strokeWidth={2.25} />
+        <Icon name="check" class="size-8" strokeWidth={2.5} />
       </span>
       <h1 class="h2 mt-8">Tak – vi har modtaget din henvendelse</h1>
       <p class="lead mt-5">
-        Vi vender tilbage hurtigst muligt. Haster det, er du velkommen til at ringe på
-        <a href={phoneHref} class="text-link">{site.phone}</a>.
+        Vi vender tilbage hurtigst muligt. Haster det, er du velkommen til at ringe på{' '}
+        <a href={phoneHref} class="text-link">{site.phone}</a> – vi har åbent døgnet rundt.
       </p>
-      <a href={withBase('/')} class="btn btn-secondary mt-10">Tilbage til forsiden</a>
+      <a href={withBase('/')} class="btn btn-outline mt-10">Tilbage til forsiden</a>
 
       <div class="mt-16 border-t border-line pt-10">
-        <p class="text-sm font-semibold text-ink">Mens du venter</p>
+        <p class="font-semibold text-ink">Mens du venter</p>
         <ul class="mt-5 grid gap-3 sm:grid-cols-3">
           {
             links.map((link) => (
               <li>
                 <a
                   href={withBase(link.href)}
-                  class="flex h-full flex-col items-center gap-3 rounded-2xl bg-white p-5 text-sm font-semibold ring-1 ring-line transition-colors hover:text-brand-700 hover:ring-brand-300"
+                  class="flex h-full flex-col items-center gap-3 rounded-xl bg-white p-5 font-semibold shadow-soft ring-1 ring-line transition-colors hover:text-brand-700 hover:ring-brand-300"
                 >
                   <span class="icon-tile">
-                    <Icon name={link.icon} />
+                    <Icon name={link.icon} class="size-6" strokeWidth={1.6} />
                   </span>
                   {link.title}
                 </a>

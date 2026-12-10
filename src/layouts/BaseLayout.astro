@@ -1,12 +1,12 @@
 ---
-import '@fontsource-variable/manrope';
+import '@fontsource-variable/source-sans-3';
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileCallBar from '../components/MobileCallBar.astro';
-import { site, withBase } from '../config/site';
+import { site, telHref, withBase } from '../config/site';
 import { images } from '../lib/images';
 
 interface Props {
@@ -23,7 +23,7 @@ interface Props {
   type?: 'website' | 'article';
   /** Ekstra schema.org-data for siden */
   schema?: Record<string, unknown>;
-  /** Vis den faste "Ring / Book vikar"-bjælke nederst på mobil */
+  /** Vis den faste "Ring / Bestil vikar"-bjælke nederst på mobil */
   callBar?: boolean;
 }
 
@@ -37,7 +37,7 @@ const {
   callBar = true,
 } = Astro.props;
 
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} – Pædagogiske vikarer`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} – Faglige vikarer til social- og sundhedsområdet`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 // Delingsbillede: beskær automatisk til 1200×630
@@ -50,13 +50,17 @@ const organization = {
   '@context': 'https://schema.org',
   '@type': 'EmploymentAgency',
   name: site.name,
-  url: site.url,
-  logo: new URL(withBase('/apple-touch-icon.png'), Astro.site).href,
-  telephone: site.phone,
+  alternateName: site.shortName,
+  description: site.description,
+  url: new URL(withBase('/'), Astro.site).href,
+  logo: new URL(withBase('/logo.svg'), Astro.site).href,
+  image: new URL(withBase('/og-image.png'), Astro.site).href,
+  telephone: site.phones.map((p) => telHref(p).replace('tel:', '')),
   email: site.email,
-  address: site.address,
-  vatID: `DK${site.cvr}`,
-  areaServed: 'DK',
+  ...(site.address && { address: site.address }),
+  ...(site.cvr && { vatID: `DK${site.cvr}` }),
+  openingHours: 'Mo-Su 00:00-23:59',
+  areaServed: { '@type': 'Country', name: 'Danmark' },
   sameAs: Object.values(site.social).filter(Boolean),
 };
 ---
@@ -85,7 +89,7 @@ const organization = {
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
-    <meta name="theme-color" content="#fafaf8" />
+    <meta name="theme-color" content="#053b3d" />
     <meta name="generator" content={Astro.generator} />
 
     <script is:inline>
@@ -97,7 +101,7 @@ const organization = {
   <body class:list={['flex min-h-dvh flex-col', callBar && 'pb-[calc(4.25rem+env(safe-area-inset-bottom))] sm:pb-0']}>
     <a
       href="#indhold"
-      class="sr-only z-[60] rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      class="sr-only z-[60] rounded-lg bg-pine-800 px-5 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
     >
       Spring til indhold
     </a>

@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import type { Area } from '../config/site';
+import { withBase } from '../config/site';
+
+interface Props {
+  area: Area;
+  number?: number;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { area, number, headingLevel: Heading = 'h3' } = Astro.props;
+---
+
+<a
+  href={withBase(`/fagomraader/${area.slug}`)}
+  class="card group flex h-full flex-col overflow-hidden transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+>
+  <div class="relative aspect-[16/10] overflow-hidden">
+    <Img
+      name={area.image}
+      alt=""
+      class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+      sizes="(min-width: 1024px) 290px, (min-width: 640px) 50vw, 100vw"
+      widths={[400, 600, 900]}
+    />
+    <span class="icon-tile absolute bottom-3 left-3 bg-white shadow-soft">
+      <Icon name={area.icon} class="size-6" strokeWidth={1.6} />
+    </span>
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <Heading class="h3 text-[1.15rem] sm:text-[1.2rem]">
+      {number && <span class="text-brand-600">{number}. </span>}{area.title}
+    </Heading>
+    <p class="prose-text mt-2 flex-1">{area.short}</p>
+    <span class="mt-5 inline-flex items-center gap-1.5 font-semibold text-brand-600">
+      Læs mere
+      <Icon name="arrowRight" class="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+    </span>
+  </div>
+</a>

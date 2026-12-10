@@ -21,10 +21,10 @@ const cols = steps.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-col
         {i < steps.length - 1 && (
           <span class="absolute top-7 left-[calc(50%+3rem)] hidden h-px w-[calc(100%-6rem)] bg-line lg:block" />
         )}
-        <span class="relative mx-auto inline-flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+        <span class="relative mx-auto inline-flex size-14 items-center justify-center rounded-2xl bg-mint text-brand-700">
           <Icon name={step.icon} class="size-6" />
         </span>
-        <p class="mt-6 text-sm font-semibold text-brand-600">Trin {i + 1}</p>
+        <p class="mt-6 text-sm font-bold tracking-wide text-brand-600 uppercase">Trin {i + 1}</p>
         <h3 class="h3 mt-1">{step.title}</h3>
         <p class="prose-text mx-auto mt-3 max-w-xs text-[0.95rem]">{step.text}</p>
       </li>

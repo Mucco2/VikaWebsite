@@ -1,8 +1,9 @@
 ---
 /**
- * Toppen af en underside: brødkrummer, overskrift, tekst og evt. billede eller video.
- * - image="navn" viser et billede fra src/assets/images/ i højre side.
- * - <Fragment slot="media">…</Fragment> giver plads til fx en video i stedet.
+ * Toppen af en side: overskrift og tekst til venstre – billede med grøn bue til højre (som i designet).
+ * - image="navn" viser et billede fra src/assets/images/.
+ * - imagePosition styrer udsnittet, fx 'center 30%' (vandret lodret).
+ * - Indhold mellem tags (fx knapper) vises under teksten.
  */
 import Img from './Img.astro';
 import { site, withBase } from '../config/site';
@@ -11,14 +12,32 @@ interface Props {
   eyebrow?: string;
   title: string;
   text?: string;
-  /** Brødkrummer, fx [{ label: 'Ydelser', href: '/ydelser' }]. Den aktuelle side tilføjes automatisk. */
+  /** Brødkrummer, fx [{ label: 'Vores fagområder', href: '/fagomraader' }]. Den aktuelle side tilføjes automatisk. */
   crumbs?: { label: string; href: string }[];
   image?: string;
   imageAlt?: string;
+  imagePosition?: string;
+  /** Stor udgave (forsiden) */
+  size?: 'default' | 'large';
+  /** Grøn streg til venstre for teksten */
+  bar?: boolean;
+  /** Overskriftens tag – brug 'p', hvis sidens h1 står længere nede (fx på fagområderne) */
+  as?: 'h1' | 'p';
 }
 
-const { eyebrow, title, text, crumbs, image, imageAlt = '' } = Astro.props;
-const hasMedia = Boolean(image) || Astro.slots.has('media');
+const {
+  eyebrow,
+  title,
+  text,
+  crumbs,
+  image,
+  imageAlt = '',
+  imagePosition = 'center',
+  size = 'default',
+  bar = true,
+  as: Heading = 'h1',
+} = Astro.props;
+const large = size === 'large';
 
 const breadcrumbLd = crumbs && {
   '@context': 'https://schema.org',
@@ -36,17 +55,21 @@ const breadcrumbLd = crumbs && {
 };
 ---
 
-<section class="border-b border-line">
-  <div
-    class:list={[
-      'container-page pt-10 pb-16 sm:pt-14 sm:pb-20',
-      hasMedia && 'grid items-center gap-12 lg:grid-cols-12 lg:gap-14',
-    ]}
-  >
-    <div class:list={[hasMedia ? 'lg:col-span-6' : 'max-w-3xl']} data-reveal>
+<section
+  class="relative overflow-hidden border-b border-line/70 bg-[linear-gradient(90deg,#edf4ea_0%,#f6f9f4_38%,#ffffff_60%)]"
+>
+  <div class:list={['container-page relative z-10', image && 'lg:grid lg:grid-cols-2']}>
+    <div
+      class:list={[
+        'flex flex-col justify-center py-12 sm:py-16',
+        large ? 'lg:min-h-[34rem] lg:py-20' : 'lg:min-h-[23rem] lg:py-14',
+        image ? 'lg:pr-14' : 'max-w-3xl',
+      ]}
+      data-reveal
+    >
       {
         crumbs && (
-          <nav aria-label="Brødkrummer" class="mb-8">
+          <nav aria-label="Brødkrummer" class="mb-6">
             <ol class="flex flex-wrap items-center gap-2 text-sm text-muted">
               <li>
                 <a href={withBase('/')} class="transition-colors hover:text-brand-700">
@@ -71,33 +94,49 @@ const breadcrumbLd = crumbs && {
           </nav>
         )
       }
-      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h1 class:list={['h1', eyebrow && 'mt-4']}>{title}</h1>
-      {text && <p class="lead mt-6 max-w-2xl">{text}</p>}
+      {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
+      <Heading class:list={['h1', large && 'sm:text-[3.6rem] xl:text-[3.9rem]']}>{title}</Heading>
+      {
+        text && (
+          <p
+            class:list={[
+              'mt-5 max-w-xl text-lg leading-relaxed text-pretty text-muted sm:text-[1.2rem]',
+              bar && 'border-l-[3px] border-brand-500 pl-4',
+            ]}
+          >
+            {text}
+          </p>
+        )
+      }
       <slot />
     </div>
-
-    {
-      hasMedia && (
-        <div class="lg:col-span-6" data-reveal>
-          {Astro.slots.has('media') ? (
-            <slot name="media" />
-          ) : (
-            <div class="relative">
-              <div class="absolute -top-4 -right-4 hidden size-40 rounded-full bg-brand-100/80 blur-2xl sm:block" />
-              <Img
-                name={image!}
-                alt={imageAlt}
-                priority
-                class="relative aspect-[4/3] w-full rounded-[2rem] object-cover shadow-lift"
-                sizes="(min-width: 1152px) 560px, (min-width: 1024px) 50vw, 100vw"
-              />
-            </div>
-          )}
-        </div>
-      )
-    }
   </div>
+
+  {
+    image && (
+      <div class="hero-arc relative mx-5 mb-10 aspect-[16/10] overflow-hidden rounded-2xl shadow-soft sm:mx-8 lg:absolute lg:-inset-y-[10%] lg:right-0 lg:mx-0 lg:mb-0 lg:aspect-auto lg:w-[48%] lg:rounded-none lg:shadow-none">
+        <Img
+          name={image}
+          alt={imageAlt}
+          priority
+          class="absolute inset-0 size-full object-cover"
+          style={`object-position: ${imagePosition}`}
+          sizes="(min-width: 1024px) 48vw, 100vw"
+          widths={[640, 960, 1280, 1600, 2000]}
+        />
+        {large && (
+          <svg
+            class="absolute right-0 bottom-[9%] hidden h-16 w-3/5 text-brand-300 lg:block"
+            viewBox="0 0 400 64"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0 64C140 62 290 44 400 0v64Z" fill="currentColor" opacity="0.9" />
+          </svg>
+        )}
+      </div>
+    )
+  }
 </section>
 
 {breadcrumbLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />}

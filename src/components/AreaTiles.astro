@@ -1,0 +1,47 @@
+---
+/**
+ * De syv fagområder som en række ikoner med navn (som i designet).
+ * - variant="tiles": lyse grønne fliser
+ * - variant="line":  ikoner adskilt af tynde streger
+ */
+import Icon from './Icon.astro';
+import { areas, withBase } from '../config/site';
+
+interface Props {
+  variant?: 'tiles' | 'line';
+  class?: string;
+}
+
+const { variant = 'tiles', class: className } = Astro.props;
+---
+
+<ul
+  class:list={[
+    'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7',
+    variant === 'tiles' ? 'gap-3 sm:gap-4' : 'gap-y-6 lg:divide-x lg:divide-line',
+    className,
+  ]}
+>
+  {
+    areas.map((area) => (
+      <li class:list={[variant === 'line' && 'lg:px-2']} data-reveal>
+        <a
+          href={withBase(`/fagomraader/${area.slug}`)}
+          class:list={[
+            'group flex h-full flex-col items-center gap-3 rounded-xl text-center transition-colors',
+            variant === 'tiles'
+              ? 'bg-mint px-3 py-5 ring-1 ring-brand-100 hover:bg-brand-100 hover:ring-brand-200 sm:py-6'
+              : 'px-2 py-3 hover:bg-mint',
+          ]}
+        >
+          <Icon
+            name={area.icon}
+            class="size-10 text-brand-700 transition-transform duration-300 group-hover:-translate-y-0.5"
+            strokeWidth={1.5}
+          />
+          <span class="text-[0.95rem] leading-snug font-bold text-balance text-ink">{area.title}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

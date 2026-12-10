@@ -1,6 +1,6 @@
 ---
 /**
- * Fast bjælke nederst på mobil med "Ring" og "Book vikar".
+ * Fast bjælke nederst på mobil med "Ring" og "Bestil vikar".
  */
 import Icon from './Icon.astro';
 import { phoneHref, withBase } from '../config/site';
@@ -11,10 +11,13 @@ import { phoneHref, withBase } from '../config/site';
   data-callbar
 >
   <div class="grid grid-cols-2 gap-3">
-    <a href={phoneHref} class="btn btn-secondary btn-sm">
+    <a href={phoneHref} class="btn btn-outline btn-sm">
       <Icon name="phone" class="size-4 text-brand-600" />
       Ring til os
     </a>
-    <a href={withBase('/book-vikar')} class="btn btn-primary btn-sm">Book vikar</a>
+    <a href={withBase('/bestil-vikar')} class="btn btn-primary btn-sm">
+      <Icon name="calendarDays" class="size-4" />
+      Bestil vikar
+    </a>
   </div>
 </div>

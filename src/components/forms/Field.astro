@@ -1,8 +1,11 @@
 ---
 /**
- * Et formularfelt med label, hjælpetekst og plads til fejlbesked.
+ * Et formularfelt med label, ikon, hjælpetekst og plads til fejlbesked.
  * Valideringen sker i src/scripts/forms.ts.
  */
+import Icon from '../Icon.astro';
+import type { IconName } from '../../lib/icons';
+
 interface Props {
   label: string;
   name: string;
@@ -16,6 +19,8 @@ interface Props {
   accept?: string;
   pattern?: string;
   patternMessage?: string;
+  /** Lille ikon inde i feltet */
+  icon?: IconName;
   /** Navnet på et andet dato-felt, som denne dato ikke må ligge før */
   after?: string;
   /** Sæt minimumsdato til i dag */
@@ -34,10 +39,11 @@ const {
   hint,
   placeholder,
   options = [],
-  rows = 5,
+  rows = 4,
   accept,
   pattern,
   patternMessage,
+  icon,
   after,
   minToday,
   maxSizeMb,
@@ -56,57 +62,76 @@ const shared = {
   autocomplete,
   'aria-describedby': describedBy,
 };
+
+const withIcon = Boolean(icon);
+const iconClass = 'pointer-events-none absolute left-3.5 size-[1.1rem] text-brand-600';
 ---
 
 <div class={className}>
   <label for={id} class="field-label">
     {label}
-    {!required && <span class="font-normal text-muted"> (valgfri)</span>}
+    {
+      required ? (
+        <span class="text-brand-600" aria-hidden="true">
+          {' '}
+          *
+        </span>
+      ) : (
+        <span class="font-normal text-muted"> (valgfrit)</span>
+      )
+    }
   </label>
 
   {
     type === 'select' ? (
-      <div class="relative">
-        <select {...shared} class="field-input appearance-none pr-11">
-          <option value="">Vælg …</option>
+      <div class="relative flex items-center">
+        {icon && <Icon name={icon} class={iconClass} />}
+        <select {...shared} class:list={['field-input appearance-none pr-11', withIcon && 'pl-11']}>
+          <option value="">{placeholder ?? 'Vælg …'}</option>
           {options.map((option) => (
             <option value={option}>{option}</option>
           ))}
         </select>
-        <svg
-          class="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-muted"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m6 9 6 6 6-6" />
-        </svg>
+        <Icon name="chevronDown" class="pointer-events-none absolute right-3.5 size-4 text-muted" strokeWidth={2} />
       </div>
     ) : type === 'textarea' ? (
-      <textarea {...shared} rows={rows} placeholder={placeholder} class="field-input resize-y" />
+      <div class="relative">
+        {icon && <Icon name={icon} class={`${iconClass} top-3.5`} />}
+        <textarea
+          {...shared}
+          rows={rows}
+          placeholder={placeholder}
+          class:list={['field-input resize-y', withIcon && 'pl-11']}
+        />
+      </div>
     ) : type === 'file' ? (
-      <input
-        {...shared}
-        type="file"
-        accept={accept}
-        data-max-size-mb={maxSizeMb}
-        class="field-input cursor-pointer py-2.5 text-sm text-muted file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-700 hover:file:bg-brand-100"
-      />
+      <div class="relative flex items-center">
+        {icon && <Icon name={icon} class={iconClass} />}
+        <input
+          {...shared}
+          type="file"
+          accept={accept}
+          data-max-size-mb={maxSizeMb}
+          class:list={[
+            'field-input cursor-pointer py-2 text-sm text-muted file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-mint file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-700 hover:file:bg-brand-100',
+            withIcon && 'pl-11',
+          ]}
+        />
+      </div>
     ) : (
-      <input
-        {...shared}
-        type={type}
-        placeholder={placeholder}
-        pattern={pattern}
-        data-pattern-message={patternMessage}
-        data-after={after ? `felt-${after}` : undefined}
-        data-min-today={minToday ? '' : undefined}
-        class="field-input"
-      />
+      <div class="relative flex items-center">
+        {icon && <Icon name={icon} class={iconClass} />}
+        <input
+          {...shared}
+          type={type}
+          placeholder={placeholder}
+          pattern={pattern}
+          data-pattern-message={patternMessage}
+          data-after={after ? `felt-${after}` : undefined}
+          data-min-today={minToday ? '' : undefined}
+          class:list={['field-input', withIcon && 'pl-11']}
+        />
+      </div>
     )
   }
 

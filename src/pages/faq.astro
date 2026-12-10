@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import FaqList from '../components/FaqList.astro';
-import ContactSection from '../components/ContactSection.astro';
+import ContactBand from '../components/ContactBand.astro';
 import { faqs } from '../config/site';
 
 const all = [...faqs.institutioner, ...faqs.vikarer];
@@ -19,29 +19,28 @@ const schema = {
 
 const groups = [
   { id: 'institutioner', icon: 'building', title: 'For institutioner og kommuner', items: faqs.institutioner },
-  { id: 'vikarer', icon: 'users', title: 'For vikarer', items: faqs.vikarer },
+  { id: 'vikarer', icon: 'usersGroup', title: 'For vikarer', items: faqs.vikarer },
 ] as const;
 ---
 
 <BaseLayout
   title="Spørgsmål og svar"
-  description="Svar på de mest almindelige spørgsmål om at booke en pædagogisk vikar – og om at blive vikar: pris, screening, børneattest, vagter og løn."
+  description="Svar på de mest almindelige spørgsmål om at bestille en vikar til social- og sundhedsområdet – og om at blive vikar: pris, kvalitet, attester, vagter og løn."
   schema={schema}
 >
   <PageHero
-    eyebrow="Spørgsmål og svar"
-    title="Det bliver vi ofte spurgt om"
+    title="Spørgsmål og svar"
     text="Her har vi samlet svarene på de spørgsmål, vi oftest får – fra institutioner, der mangler en vikar, og fra dig, der gerne vil være vikar."
   >
-    <ul class="mt-9 flex flex-wrap gap-2">
+    <ul class="mt-8 flex flex-wrap gap-2">
       {
         groups.map((group) => (
           <li>
             <a
               href={`#${group.id}`}
-              class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium ring-1 ring-line transition-colors hover:text-brand-700 hover:ring-brand-300"
+              class="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 font-semibold ring-1 ring-line transition-colors hover:text-brand-700 hover:ring-brand-300"
             >
-              <Icon name={group.icon} class="size-4 text-brand-600" />
+              <Icon name={group.icon} class="size-5 text-brand-600" strokeWidth={1.6} />
               {group.title}
             </a>
           </li>
@@ -54,15 +53,15 @@ const groups = [
     groups.map((group, i) => (
       <section
         id={group.id}
-        class:list={['section', i % 2 === 1 && 'border-y border-line bg-white']}
+        class:list={['section', i % 2 === 1 && 'border-y border-line bg-mist']}
         aria-labelledby={`${group.id}-titel`}
       >
         <div class="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-4" data-reveal>
             <span class="icon-tile">
-              <Icon name={group.icon} />
+              <Icon name={group.icon} class="size-6" strokeWidth={1.6} />
             </span>
-            <h2 id={`${group.id}-titel`} class="h2 mt-6">
+            <h2 id={`${group.id}-titel`} class="h2 mt-5">
               {group.title}
             </h2>
           </div>
@@ -74,5 +73,9 @@ const groups = [
     ))
   }
 
-  <ContactSection title="Fandt du ikke svaret?" text="Ring eller skriv til os – så svarer vi så hurtigt som muligt." />
+  <ContactBand
+    title="Fandt du ikke svaret?"
+    text="Ring eller skriv til os – vi er tilgængelige døgnet rundt og svarer så hurtigt som muligt."
+    class="py-16 sm:py-24"
+  />
 </BaseLayout>

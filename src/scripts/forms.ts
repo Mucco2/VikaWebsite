@@ -81,7 +81,9 @@ export function initForms() {
     );
     const status = form.querySelector<HTMLElement>('[data-form-status]');
     const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
-    const submitLabel = submit?.textContent ?? '';
+    // Kun teksten i knappen skiftes – ikonet bliver stående
+    const submitText = submit?.querySelector<HTMLElement>('[data-submit-label]') ?? submit;
+    const submitLabel = submitText?.textContent ?? '';
 
     form.querySelectorAll<HTMLInputElement>('[data-min-today]').forEach((input) => (input.min = today()));
 
@@ -94,7 +96,7 @@ export function initForms() {
     const setBusy = (busy: boolean) => {
       if (!submit) return;
       submit.disabled = busy;
-      submit.textContent = busy ? 'Sender …' : submitLabel;
+      if (submitText) submitText.textContent = busy ? 'Sender …' : submitLabel;
       submit.classList.toggle('opacity-70', busy);
     };
 

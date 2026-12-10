@@ -1,30 +1,41 @@
 /**
  * ─────────────────────────────────────────────────────────────
  *  AL VIRKSOMHEDSINFO SAMLET ÉT STED
- *  Ret navn, kontaktoplysninger, ydelser, kundetyper, FAQ og
+ *  Ret navn, kontaktoplysninger, fagområder, FAQ, menu og
  *  formular-opsætning her. Alle sider og komponenter henter deres
  *  oplysninger fra denne fil.
  *
- *  Billeder: navnene (fx 'service-paedagoger') henviser til filer i
- *  src/assets/images/ (fx service-paedagoger.jpg). Læg et nyt billede
+ *  Billeder: navnene (fx 'fag-dagtilbud') henviser til filer i
+ *  src/assets/images/ (fx fag-dagtilbud.jpg). Læg et nyt billede
  *  med samme navn ind for at udskifte det.
  * ─────────────────────────────────────────────────────────────
  */
 import type { IconName } from '../lib/icons';
 
 export const site = {
-  /** Bureauets navn – vises i header, footer, titler og tekster */
-  name: '[VIKARBUREAU NAVN]',
-  /** Den endelige adresse for hjemmesiden (bruges til sitemap, canonical og Open Graph) */
-  url: 'https://www.example.dk',
-  /** Standard meta description (bruges hvis en side ikke har sin egen) */
+  /** Bureauets navn – vises i titler, tekster og footer */
+  name: 'Social Specialister VIKAR',
+  /** Forkortelse */
+  shortName: 'SSV',
+  /** Kort undertitel (bruges bl.a. i footeren) */
+  tagline: 'Vikarer til social- og sundhedsområdet',
+  /** Den endelige adresse for hjemmesiden (bruges til sitemap, canonical og delingslinks) */
+  url: 'https://www.ssv.dk',
+  /** Standard meta description (bruges, hvis en side ikke har sin egen) */
   description:
-    'Pædagogiske vikarer til daginstitutioner, skoler, specialskoler, bosteder og kommuner. Screenede vikarer, hurtig hjælp og faste ansigter.',
+    'Faglige vikarer til social- og sundhedsområdet – fra dagtilbud og børn og unge til voksen-, handicap- og ældreområdet. Fleksibel og stabil bemanding døgnet rundt.',
 
-  phone: '[TELEFON]', // fx '+45 12 34 56 78'
-  email: '[EMAIL]', // fx 'kontakt@ditdomaene.dk'
-  address: '[ADRESSE]', // fx 'Eksempelvej 1, 8000 Aarhus C'
-  cvr: '[CVR]', // fx '12345678'
+  /** Primært telefonnummer (bruges i knapper og på mobil) */
+  phone: '40 25 85 39',
+  /** Alle telefonnumre (vises på kontaktsiden og i footeren) */
+  phones: ['40 25 85 39', '22 52 12 66'],
+  email: 'kontakt@ssv.dk',
+  /** Åbningstider – vises på kontaktsiden og i footeren */
+  availability: '24 timer i døgnet',
+  availabilityText: 'Du kan kontakte os alle dage – året rundt, hele døgnet.',
+  /** Adresse og CVR – vises automatisk, når de er udfyldt. CVR skal stå på hjemmesiden. */
+  address: '', // fx 'Eksempelvej 1, 2100 København Ø'
+  cvr: '', // fx '12345678'
 
   /** Sociale medier – udfyld en adresse, så vises ikonet i footeren. Tomme felter vises ikke. */
   social: {
@@ -35,7 +46,11 @@ export const site = {
 };
 
 /** Afledte links – skal normalt ikke ændres */
-export const phoneHref = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
+export const telHref = (phone: string) => {
+  const digits = phone.replace(/[^\d+]/g, '');
+  return `tel:${digits.startsWith('+') ? digits : `+45${digits}`}`;
+};
+export const phoneHref = telHref(site.phone);
 export const emailHref = `mailto:${site.email}`;
 
 /**
@@ -49,7 +64,7 @@ export const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\
  * Formularer
  * - 'netlify':   virker automatisk, når siden hostes på Netlify (inkl. CV-upload).
  * - 'formspree': opret formularer på formspree.io og indsæt jeres endpoints nedenfor.
- *                Virker på alle hosts (Vercel, Cloudflare Pages, Netlify m.fl.).
+ *                Virker på alle hosts (Vercel, Cloudflare Pages, GitHub Pages, Netlify m.fl.).
  */
 export const forms = {
   provider: 'netlify' as 'netlify' | 'formspree',
@@ -62,417 +77,331 @@ export const forms = {
   successPage: '/tak',
 };
 
-/**
- * Videoer – filerne ligger i public/videos/.
- * Plakatbillederne (vises før videoen starter) ligger i src/assets/images/.
- */
-export const media = {
-  heroVideo: 'hero', // public/videos/hero.mp4 (+ hero.webm)
-  heroPoster: 'hero-poster',
-  film: 'film', // public/videos/film.mp4 (+ film.da.vtt med undertekster)
-  filmPoster: 'film-poster',
-  filmTitle: 'Sådan hjælper vi, når en kollega mangler',
-  filmDuration: '0:39',
-  filmDescription:
-    'En kort film om, hvordan vi finder trygge og kompetente vikarer til daginstitutioner, skoler og specialområdet.',
-  recruitVideo: 'bliv-vikar', // public/videos/bliv-vikar.mp4
-  recruitPoster: 'bliv-vikar-poster',
-};
-
 export interface Faq {
   q: string;
   a: string;
 }
 
-export interface Service {
+export interface Law {
+  /** Fx 'Serviceloven § 85' */
+  ref: string;
+  /** Kort forklaring */
+  text: string;
+}
+
+export interface Area {
   slug: string;
   title: string;
   icon: IconName;
-  /** Kort tekst til kort på forsiden og i oversigter */
+  /** Kort tekst til kort og oversigter */
   short: string;
-  /** Kan ydelsen bookes som vikar? (vises i dropdown på "Book en vikar") */
-  bookable: boolean;
   metaDescription: string;
+  /** Første afsnit på fagområdets side */
   lead: string;
   body: string[];
-  highlights: string[];
-  /** Typiske arbejdssteder / målgrupper */
-  suitedFor: string[];
+  /** Typiske opgaver for vikaren */
+  tasks: string[];
+  /** Typiske arbejdssteder */
+  workplaces: string[];
+  /** Relevant lovgivning */
+  laws: Law[];
   /** Billede i src/assets/images/ (uden filendelse) */
   image: string;
   imageAlt: string;
-  /** Spørgsmål og svar, der vises på ydelsens egen side */
-  faq: Faq[];
 }
 
 /**
- * Ydelser – hver ydelse får automatisk sin egen underside på /ydelser/<slug>.
- * Tilføj flere faggrupper ([ANDRE FAGGRUPPER]) ved at kopiere en blok og rette den.
+ * Fagområder – hvert område får automatisk sin egen side på /fagomraader/<slug>.
+ * Rækkefølgen her er den rækkefølge, de vises i (og deres nummer).
+ * Lovhenvisningerne er gennemgået pr. december 2026 – tjek dem, når lovene ændres.
  */
-export const services: Service[] = [
+export const areas: Area[] = [
   {
-    slug: 'paedagoger',
-    title: 'Pædagoger',
-    icon: 'users',
-    bookable: true,
-    short:
-      'Uddannede pædagoger, der hurtigt finder sig til rette – i vuggestue, børnehave, SFO og fritidstilbud.',
+    slug: 'dagtilbud-og-daginstitutioner',
+    title: 'Dagtilbud og daginstitutioner',
+    icon: 'school',
+    short: 'Vuggestuer, børnehaver og øvrige pædagogiske tilbud inden for både almen- og specialområdet.',
     metaDescription:
-      'Book en uddannet pædagog som vikar til vuggestue, børnehave, SFO eller skole. Screenede vikarer med børneattest – til enkeltdage og længere forløb.',
-    lead: 'Når en kollega er syg, på kursus eller på barsel, skal hverdagen fortsætte. Vores pædagoger kan træde ind med kort varsel og tage del i jeres pædagogiske arbejde fra første dag.',
+      'Vikarer til vuggestuer, børnehaver og specialdagtilbud. Engagerede og kvalificerede vikarer, der skaber trygge og udviklende rammer for børn – også med kort varsel.',
+    lead: 'Vuggestuer, børnehaver og øvrige pædagogiske tilbud inden for både almen- og specialområdet.',
     body: [
-      'Vi matcher vikaren efter jeres målgruppe, jeres pædagogiske tilgang og de praktiske behov. Har I brug for hjælp i en længere periode, prioriterer vi kontinuitet, så børnene møder et kendt ansigt.',
-      'Alle vikarer er personligt interviewet og referencetjekket, og de har en gyldig børneattest, før de kommer ud hos jer.',
-      'Vores pædagoger er vant til at komme ind i nye huse. De spørger ind til jeres dagsrytme, jeres aftaler og de børn, der har brug for lidt ekstra – og de tager ansvar for både de planlagte aktiviteter og de små øjeblikke ind imellem.',
+      'Vi leverer engagerede og kvalificerede vikarer til dagtilbud, der skaber trygge, udviklende og inkluderende rammer for børn i hverdagen.',
+      'Vores medarbejdere har erfaring med pædagogisk arbejde, relationsdannelse og understøttelse af børns trivsel, læring og udvikling – uanset støttebehov.',
     ],
-    highlights: [
-      'Uddannede pædagoger med relevant erfaring',
-      'Enkeltdage, kortere og længere forløb',
-      'Mulighed for samme vikar i hele perioden',
-      'Børneattest og referencer er tjekket',
+    tasks: [
+      'Pædagogisk arbejde på stuen, i legen og ved aktiviteter',
+      'Omsorg ved måltider, puslerum og hvil',
+      'Støtte til børn med særlige behov',
+      'Forældrekontakt ved aflevering og afhentning',
     ],
-    suitedFor: ['Vuggestuer og børnehaver', 'SFO og fritidshjem', 'Klubber og fritidstilbud', 'Skoler og indskoling'],
-    image: 'service-paedagoger',
-    imageAlt: 'Pædagog, der læser højt af en billedbog for en gruppe børn på et tæppe',
-    faq: [
-      {
-        q: 'Kan vi få en pædagog allerede i morgen?',
-        a: 'Ofte ja. Ring til os så tidligt som muligt, så gør vi alt, hvad vi kan, for at finde en pædagog, der kan møde ind til aftalt tid.',
-      },
-      {
-        q: 'Kan vikaren stå for planlagte aktiviteter?',
-        a: 'Ja. Fortæl os om jeres planer, når I booker, så giver vi det videre. Vores pædagoger er vant til at tage ansvar for både aktiviteter, samling og forældrekontakt.',
-      },
-      {
-        q: 'Kan vi få den samme pædagog flere gange?',
-        a: 'Ja, så vidt det er muligt. Mange institutioner har faste vikarer hos os, som kender børnene og huset.',
-      },
+    workplaces: ['Vuggestuer', 'Børnehaver', 'Integrerede institutioner', 'Specialbørnehaver', 'SFO og fritidstilbud'],
+    laws: [
+      { ref: 'Dagtilbudsloven § 7', text: 'dagtilbuddets formål' },
+      { ref: 'Dagtilbudsloven § 8', text: 'den pædagogiske læreplan' },
+      { ref: 'Dagtilbudsloven § 19', text: 'daginstitutioner' },
     ],
+    image: 'fag-dagtilbud',
+    imageAlt: 'Pædagog, der viser en billedbog for en gruppe nysgerrige børn på et tæppe',
   },
   {
-    slug: 'specialpaedagoger',
-    title: 'Specialpædagoger',
+    slug: 'boern-og-unge',
+    title: 'Børn og unge',
+    icon: 'usersGroup',
+    short: 'Indsatser for børn og unge med sociale, psykiske eller andre særlige behov.',
+    metaDescription:
+      'Fagligt kvalificerede vikarer til døgninstitutioner, opholdssteder og indsatser for børn og unge med særlige behov – med fokus på trivsel, relationer og udvikling.',
+    lead: 'Indsatser for børn og unge med sociale, psykiske eller andre særlige behov.',
+    body: [
+      'Vi tilbyder fagligt kvalificerede vikarer, der støtter trivsel, udvikling og deltagelse i hverdagen og i fællesskabet.',
+      'Vores medarbejdere har erfaring med pædagogisk arbejde, relationsdannelse, konflikthåndtering og støtte til den enkelte unges forløb – altid med fokus på ressourcer, mestring og positive udviklingsmuligheder.',
+    ],
+    tasks: [
+      'Socialpædagogisk arbejde på døgn- og opholdssteder',
+      'Kontaktpersonforløb og støtte til den enkelte unge',
+      'Konfliktnedtrapning og struktur i hverdagen',
+      'Støtte til skolegang, fritid og fællesskaber',
+    ],
+    workplaces: [
+      'Døgninstitutioner',
+      'Opholdssteder',
+      'Bo- og udslusningstilbud',
+      'Specialskoler og dagbehandling',
+      'Aflastningstilbud',
+    ],
+    laws: [
+      { ref: 'Barnets lov § 32', text: 'støttende indsatser for børn, unge og familier' },
+      { ref: 'Barnets lov §§ 46-47', text: 'anbringelse uden for hjemmet' },
+      { ref: 'Barnets lov §§ 113-114', text: 'ungestøtte til unge mellem 18 og 22 år' },
+    ],
+    image: 'fag-boern-unge',
+    imageAlt: 'Tre unge piger, der griner sammen i en grøn park',
+  },
+  {
+    slug: 'overvaaget-og-stoettet-samvaer',
+    title: 'Overvåget og støttet samvær',
     icon: 'heart',
-    bookable: true,
-    short: 'Vikarer med specialpædagogisk erfaring til børn, unge og voksne med særlige behov.',
+    short: 'Faglig støtte ved samvær mellem børn og forældre – med barnets trivsel i fokus.',
     metaDescription:
-      'Specialpædagogiske vikarer til specialskoler, bosteder og særlige dagtilbud. Erfaring med bl.a. autisme, ADHD og udviklingshæmning – med fokus på kontinuitet.',
-    lead: 'I det specialpædagogiske arbejde er tryghed og forudsigelighed afgørende. Derfor sender vi vikarer med erfaring fra målgrupper som autisme, ADHD, udviklingshæmning og udadreagerende adfærd.',
+      'Erfarne vikarer til overvåget og støttet samvær mellem børn og forældre – med trygge rammer, faglig observation og grundig dokumentation.',
+    lead: 'Faglig støtte ved samvær mellem børn og forældre, hvor der er behov for observation, rammesætning og dokumentation.',
     body: [
-      'Vi bruger tid på at forstå jeres elever eller borgere, jeres struktur og jeres metoder, før vi foreslår en vikar. Ved længere forløb sørger vi så vidt muligt for, at det er den samme vikar, der kommer.',
-      'Vi spørger altid ind til de tilgange, I arbejder med – fx KRAP, Low Arousal eller neuropædagogik – så vikaren kan følge jeres praksis.',
-      'En god overlevering er særlig vigtig her. Vi hjælper gerne med at sætte en kort introduktion op, så vikaren kender dagens struktur, de vigtigste aftaler og de signaler, der er værd at holde øje med.',
+      'Vi skaber trygge og respektfulde rammer for samværet, med barnets trivsel, relationer og bedste interesse i fokus.',
+      'Vores medarbejdere er vant til at guide og støtte forældre under samværet, observere samspillet og udarbejde faglige referater til sagsbehandleren.',
     ],
-    highlights: [
-      'Erfaring med specialpædagogiske målgrupper',
-      'Kendskab til anerkendte metoder og tilgange',
-      'Fokus på kontinuitet og faste vikarer',
-      'Grundig overlevering før første vagt',
+    tasks: [
+      'Støttet samvær med vejledning til forældrene',
+      'Overvåget samvær efter afgørelse',
+      'Observation af samspillet mellem barn og forældre',
+      'Faglige referater og dokumentation',
     ],
-    suitedFor: ['Specialskoler og specialklasser', 'Bosteder og botilbud', 'Aflastningstilbud', 'Særlige dagtilbud'],
-    image: 'service-specialpaedagoger',
-    imageAlt: 'Voksen og barn, der i ro og fordybelse lægger puslespil sammen ved et træbord',
-    faq: [
-      {
-        q: 'Har vikarerne erfaring med vores målgruppe?',
-        a: 'Vi matcher altid på erfaring. Fortæl os om jeres elever eller borgere, så foreslår vi en vikar, der har arbejdet med lignende målgrupper.',
-      },
-      {
-        q: 'Hvordan sikrer I en god overlevering?',
-        a: 'Vi aftaler med jer, hvad vikaren skal vide før første vagt – fx dagsstruktur, særlige hensyn og jeres metoder. Ved længere forløb anbefaler vi en kort introduktion på stedet.',
-      },
-      {
-        q: 'Kan vi få en fast vikar i en længere periode?',
-        a: 'Ja. Kontinuitet er ekstra vigtigt i specialområdet, så ved længere behov prioriterer vi, at det er den samme vikar, der kommer.',
-      },
+    workplaces: [
+      'Kommunale familieafdelinger',
+      'Familiehuse og samværslokaler',
+      'Opholdssteder og plejefamilier',
+      'Neutrale mødesteder',
     ],
+    laws: [
+      { ref: 'Barnets lov § 104', text: 'samvær og kontakt under anbringelse, herunder støttet samvær' },
+      { ref: 'Barnets lov § 105', text: 'overvåget samvær' },
+      { ref: 'Forældreansvarsloven', text: 'samvær fastsat af Familieretshuset' },
+    ],
+    image: 'fag-samvaer',
+    imageAlt: 'Smilende familie med far, mor og søn, der sidder tæt sammen i en sofa',
   },
   {
-    slug: 'paedagogmedhjaelpere',
-    title: 'Pædagogmedhjælpere',
-    icon: 'smile',
-    bookable: true,
-    short: 'Engagerede medhjælpere og pædagogiske assistenter, der giver en ekstra hånd i hverdagen.',
+    slug: 'voksenomraadet',
+    title: 'Voksenområdet',
+    icon: 'user',
+    short: 'Indsatser for voksne med sociale, psykiske eller kognitive udfordringer.',
     metaDescription:
-      'Vikarer som pædagogmedhjælper og pædagogisk assistent til daginstitutioner, SFO og bosteder. Hjælp ved sygdom, ferie og travle perioder.',
-    lead: 'Nogle gange handler det om at få flere voksne på gulvet. Vores pædagogmedhjælpere er stabile, varme og vant til at indgå i et team.',
+      'Vikarer til botilbud, socialpsykiatri og bostøtte for voksne med sociale, psykiske eller kognitive udfordringer – med fokus på tryghed, respekt og recovery.',
+    lead: 'Indsatser for voksne med sociale, psykiske eller kognitive udfordringer.',
     body: [
-      'Medhjælperne tager del i både de praktiske og de pædagogiske opgaver – fra garderobe og måltider til leg og aktiviteter.',
-      'Det kan fx være pædagogiske assistenter (PAU), pædagogstuderende eller erfarne medhjælpere. Alle gennemgår samme screening som vores øvrige vikarer.',
-      'En medhjælper er ofte den hurtigste og mest fleksible løsning, når I har brug for en ekstra voksen i en travl periode – fx i indkøringen, på udflugter eller når mange er på ferie.',
+      'Vi matcher kvalificerede vikarer med relevante kompetencer til støtte i hverdagen, mestring, selvstændighed og livskvalitet.',
+      'Vores indsats tilpasses den enkeltes behov og mål – med fokus på tryghed, respekt og recovery.',
     ],
-    highlights: [
-      'Pædagogiske assistenter og erfarne medhjælpere',
-      'Hjælp ved sygdom, ferie og travle perioder',
-      'Korte vagter og hele dage',
-      'Samme screening som alle vores vikarer',
+    tasks: [
+      'Socialpædagogisk støtte i bo- og dagtilbud',
+      'Bostøtte i eget hjem',
+      'Støtte til struktur, økonomi og daglige gøremål',
+      'Rehabiliterende og recovery-orienteret arbejde',
     ],
-    suitedFor: ['Vuggestuer og børnehaver', 'SFO og fritidstilbud', 'Bosteder', 'Kommunale tilbud'],
-    image: 'service-paedagogmedhjaelpere',
-    imageAlt: 'Voksen, der binder snørebånd for et lille barn på en solrig græsplæne',
-    faq: [
-      {
-        q: 'Hvad er forskellen på en pædagog og en pædagogmedhjælper?',
-        a: 'En pædagog har en pædagoguddannelse. En pædagogmedhjælper kan være pædagogisk assistent, studerende eller have erfaring uden uddannelse. Vi hjælper jer gerne med at vurdere, hvad der passer til jeres behov.',
-      },
-      {
-        q: 'Kan vi booke en medhjælper til få timer?',
-        a: 'Ja. Vi kan levere til korte vagter, hele dage og længere perioder. Fortæl os, hvad I har brug for.',
-      },
+    workplaces: ['Botilbud og bofællesskaber', 'Socialpsykiatriske tilbud', 'Bostøtteteams', 'Væresteder og dagtilbud'],
+    laws: [
+      { ref: 'Serviceloven § 85', text: 'socialpædagogisk bistand' },
+      { ref: 'Serviceloven § 96', text: 'borgerstyret personlig assistance (BPA)' },
+      { ref: 'Serviceloven § 107', text: 'midlertidigt botilbud' },
+      { ref: 'Serviceloven § 108', text: 'længerevarende botilbud' },
     ],
-  },
-  {
-    slug: 'hjaelp-til-laan',
-    title: 'Hjælp til lån',
-    icon: 'clipboard',
-    bookable: false,
-    short: '[UDDYB HER: kort beskrivelse af ydelsen i én til to sætninger.]',
-    metaDescription: '[UDDYB HER: meta description for hjælp til lån – ca. 150 tegn.]',
-    lead: '[UDDYB HER: hvad går hjælpen til lån præcist ud på, og hvem er den for?]',
-    body: ['[UDDYB HER: beskriv forløbet – hvordan man kommer i gang, og hvad man kan forvente.]'],
-    highlights: ['[UDDYB HER: fordel 1]', '[UDDYB HER: fordel 2]', '[UDDYB HER: fordel 3]'],
-    suitedFor: ['[UDDYB HER: målgruppe]'],
-    image: 'service-hjaelp-til-laan',
-    imageAlt: 'To kvinder i en rolig samtale ved et bord med kaffe og papirer',
-    faq: [],
-  },
-];
-
-/** Faggrupper i dropdown på "Book en vikar" */
-export const bookableRoles = [...services.filter((s) => s.bookable).map((s) => s.title), 'Andet / ved ikke'];
-
-export interface CustomerType {
-  slug: string;
-  title: string;
-  icon: IconName;
-  short: string;
-  metaDescription: string;
-  lead: string;
-  body: string[];
-  /** Typiske situationer, hvor kunden har brug for os */
-  needs: string[];
-  /** Hvilke ydelser (slugs) passer typisk til kunden */
-  services: string[];
-  image: string;
-  imageAlt: string;
-  faq: Faq[];
-}
-
-/** Hvem leverer vi til – hver kundetype får sin egen side på /kunder/<slug> */
-export const customerTypes: CustomerType[] = [
-  {
-    slug: 'daginstitutioner',
-    title: 'Daginstitutioner',
-    icon: 'baby',
-    short: 'Vuggestuer, børnehaver og integrerede institutioner, hvor tryghed og nærvær er alt.',
-    metaDescription:
-      'Vikarer til vuggestuer, børnehaver og integrerede institutioner. Uddannede pædagoger og medhjælpere med børneattest – ved sygdom, ferie og barsel.',
-    lead: 'I en daginstitution mærker børnene det med det samme, når en voksen mangler. Vi sender vikarer, der hurtigt finder sig til rette i jeres rytme – fra morgenmodtagelse til eftermiddagsleg.',
-    body: [
-      'De mindste børn har brug for genkendelighed. Derfor forsøger vi altid at sende vikarer, der har været hos jer før, og ved længere forløb prioriterer vi, at det er den samme voksen, der kommer hver dag.',
-      'Vores vikarer kender hverdagen i en daginstitution: aflevering, måltider, puslerum, lur, leg ude og inde og en god snak med forældrene ved afhentning. De tager del i det hele – ikke kun det, der står på vagtplanen.',
-    ],
-    needs: [
-      'Sygdom og akut fravær – også samme morgen',
-      'Ferie, kurser og personaledage',
-      'Barsel og længere orlov',
-      'Ekstra hænder i indkøring og travle perioder',
-    ],
-    services: ['paedagoger', 'paedagogmedhjaelpere'],
-    image: 'kunder-daginstitutioner',
-    imageAlt: 'Pædagog og børn, der leger med farverige træklodser på et tæppe i en lys stue',
-    faq: [
-      {
-        q: 'Kan vikaren tage del i aflevering og forældrekontakt?',
-        a: 'Ja. Vores vikarer er vant til at tage imod børn og forældre og give en god overlevering ved afhentning. Fortæl os, hvis der er særlige aftaler, vi skal give videre.',
-      },
-      {
-        q: 'Hvad hvis vi mangler en voksen allerede i dag?',
-        a: 'Ring til os. Når I ringer tidligt, kan vi ofte finde en vikar, der kan møde ind samme dag.',
-      },
-    ],
-  },
-  {
-    slug: 'skoler',
-    title: 'Skoler',
-    icon: 'graduationCap',
-    short: 'Pædagogisk personale til indskoling, SFO og fritidsdel – og støtte i klasserne.',
-    metaDescription:
-      'Pædagogiske vikarer til folkeskoler, SFO og fritidshjem. Hjælp i indskolingen, i klassen og i fritidsdelen – ved sygdom, kurser og travle perioder.',
-    lead: 'En skoledag har mange skift – fra undervisning til frikvarter og SFO. Vi sender pædagogisk personale, der kan træde ind, hvor I har brug for det, og som hurtigt får overblik over eleverne.',
-    body: [
-      'Vores vikarer kan understøtte undervisningen i indskolingen, hjælpe enkeltelever, tage del i frikvarterer og stå for aktiviteter i SFO og fritidsdel.',
-      'Vi spørger ind til jeres klasser, skemaer og aftaler, så vikaren ved, hvor og hvornår der skal være en ekstra voksen. Har I brug for hjælp i en længere periode, sørger vi for så stor kontinuitet som muligt.',
-    ],
-    needs: [
-      'Pædagogisk personale i indskolingen',
-      'Vikarer i SFO og fritidsdel',
-      'Støtte til enkeltelever og mindre grupper',
-      'Dækning ved sygdom, kurser og lejrskole',
-    ],
-    services: ['paedagoger', 'paedagogmedhjaelpere', 'specialpaedagoger'],
-    image: 'kunder-skoler',
-    imageAlt: 'Lærer, der hjælper to elever, som skriver i deres hæfter',
-    faq: [
-      {
-        q: 'Leverer I også lærervikarer?',
-        a: 'Vores fokus er pædagogisk personale. Har I brug for en lærervikar, så kontakt os alligevel – så finder vi ud af, om vi kan hjælpe.',
-      },
-      {
-        q: 'Kan vikaren både være i klassen og i SFO samme dag?',
-        a: 'Ja. Fortæl os, hvordan dagen ser ud, så finder vi en vikar, der er tryg ved både undervisningsdelen og fritidsdelen.',
-      },
-    ],
-  },
-  {
-    slug: 'specialskoler',
-    title: 'Specialskoler',
-    icon: 'puzzle',
-    short: 'Erfarne vikarer til specialskoler, specialklasser og dagbehandling – med fokus på kontinuitet.',
-    metaDescription:
-      'Specialpædagogiske vikarer til specialskoler, specialklasser og dagbehandlingstilbud. Erfaring med autisme, ADHD og komplekse behov – og fokus på faste vikarer.',
-    lead: 'På en specialskole kan en ukendt voksen være en stor forandring for eleverne. Derfor lægger vi vægt på erfaring, en grundig overlevering og så få nye ansigter som muligt.',
-    body: [
-      'Vi matcher på målgruppe, metode og personlighed. En vikar, der skal arbejde med elever med autisme, har brug for andre kompetencer end en vikar i et dagbehandlingstilbud – og det tager vi højde for.',
-      'Vi anbefaler, at I har nogle faste vikarer tilknyttet, som kender eleverne. Så er der altid et kendt ansigt klar, når behovet opstår.',
-    ],
-    needs: [
-      'Vikarer med erfaring fra målgruppen',
-      'Faste vikarer, der kan følge eleverne over tid',
-      'Støtte til enkeltelever med særlige behov',
-      'Dækning ved sygdom, efteruddannelse og ferie',
-    ],
-    services: ['specialpaedagoger', 'paedagoger'],
-    image: 'kunder-specialskoler',
-    imageAlt: 'Børnehænder, der lægger farvede træbrikker i et puslespil',
-    faq: [
-      {
-        q: 'Kan vi møde vikaren før første vagt?',
-        a: 'Ja, ved længere forløb anbefaler vi det. Et kort møde eller en rundvisning gør starten tryggere for både elever og vikar.',
-      },
-      {
-        q: 'Hvordan håndterer I konfliktsituationer?',
-        a: 'Vi matcher vikarer med erfaring i konfliktnedtrapning til de tilbud, der har brug for det, og vi sørger for, at vikaren kender jeres egne retningslinjer.',
-      },
-    ],
-  },
-  {
-    slug: 'bosteder',
-    title: 'Bosteder',
-    icon: 'home',
-    short: 'Vikarer til botilbud, opholdssteder og aflastning – til vagter, der passer ind i jeres plan.',
-    metaDescription:
-      'Pædagogiske vikarer til bosteder, botilbud, opholdssteder og aflastning. Erfarne vikarer, der kan indgå i jeres vagtplan og skabe ro for beboerne.',
-    lead: 'På et bosted er hverdagen også beboernes hjem. Vi sender vikarer, der møder beboerne med respekt og ro, og som kan indgå i jeres vagtplan uden at skabe uro.',
-    body: [
-      'Vores vikarer har erfaring fra både børne-, unge- og voksenområdet og fra målgrupper med fx udviklingshæmning, autisme og psykiske vanskeligheder.',
-      'Vi aftaler vagter, der passer til jeres plan, og vi sørger for, at vikaren kender husets aftaler, beboernes rutiner og jeres dokumentationspraksis.',
-    ],
-    needs: [
-      'Vagter, der passer ind i jeres vagtplan',
-      'Vikarer med erfaring fra målgruppen',
-      'Dækning ved sygdom, ferie og længere fravær',
-      'Faste vikarer, som beboerne kender',
-    ],
-    services: ['specialpaedagoger', 'paedagogmedhjaelpere', 'paedagoger'],
-    image: 'kunder-bosteder',
+    image: 'fag-voksen',
     imageAlt: 'Medarbejder og beboer, der spiser morgenmad sammen i hjemlige omgivelser',
-    faq: [
-      {
-        q: 'Kan I dække vagter uden for almindelig arbejdstid?',
-        a: 'Fortæl os, hvilke vagter I har brug for at få dækket, så finder vi ud af, hvad vi kan tilbyde – også ved aften- og weekendvagter.',
-      },
-      {
-        q: 'Kender vikarerne til dokumentation?',
-        a: 'Mange af vores vikarer har erfaring med dokumentation fra lignende tilbud. Vi aftaler altid med jer, hvad vikaren skal stå for.',
-      },
-    ],
   },
   {
-    slug: 'kommuner',
-    title: 'Kommuner',
-    icon: 'landmark',
-    short: 'Én samarbejdspartner på tværs af dagtilbud, skoler og specialområdet.',
+    slug: 'handicap-og-specialomraadet',
+    title: 'Handicap- og specialområdet',
+    icon: 'wheelchair',
+    short: 'Indsatser for børn, unge og voksne med fysiske, psykiske, kognitive eller udviklingsmæssige handicap.',
     metaDescription:
-      'Vikarbureau for kommuner: pædagogiske vikarer til dagtilbud, skoler og specialområdet. Én fast kontakt og mulighed for faste samarbejdsaftaler.',
-    lead: 'Som kommune har I mange tilbud med forskellige behov. Vi kan være én fast samarbejdspartner, der kender jeres institutioner og hjælper på tværs af dagtilbud, skoler og specialområdet.',
+      'Specialiserede vikarer til handicap- og specialområdet – bo- og dagtilbud, specialskoler og aktivitetstilbud for børn, unge og voksne.',
+    lead: 'Indsatser for børn, unge og voksne med fysiske, psykiske, kognitive eller udviklingsmæssige handicap.',
     body: [
-      'Med en fast aftale ved jeres institutioner præcis, hvem de skal ringe til, og hvad de kan forvente. Vi lærer de enkelte steder at kende, så vi kan sende vikarer, der passer ind.',
-      'Kontakt os for at høre, hvordan et samarbejde kan se ud for jeres kommune – uanset om det gælder enkelte tilbud eller hele områder.',
+      'Vi leverer specialiserede vikarer, der skaber struktur, tryghed, trivsel, inklusion og udvikling – med respekt for den enkeltes behov, ressourcer og potentialer.',
+      'Vores vikarer har erfaring med bl.a. autisme, udviklingshæmning, erhvervet hjerneskade og multiple funktionsnedsættelser og kender anerkendte tilgange som KRAP, Low Arousal og neuropædagogik.',
     ],
-    needs: [
-      'Hjælp på tværs af dagtilbud, skoler og specialområdet',
-      'Én fast kontaktperson hos os',
-      'Mulighed for faste samarbejdsaftaler',
-      'Hurtig dækning ved akut fravær',
+    tasks: [
+      'Personlig og praktisk hjælp i hverdagen',
+      'Pædagogisk støtte, struktur og forudsigelighed',
+      'Ledsagelse til aktiviteter og fritid',
+      'Støtte i beskyttet beskæftigelse og aktivitetstilbud',
     ],
-    services: ['paedagoger', 'specialpaedagoger', 'paedagogmedhjaelpere'],
-    image: 'kunder-kommuner',
-    imageAlt: 'Fagpersoner til møde omkring et bord i et lyst, moderne kontor',
-    faq: [
-      {
-        q: 'Kan vi indgå en fast samarbejdsaftale?',
-        a: 'Ja. Kontakt os, så taler vi om jeres behov og finder en model, der passer til jeres institutioner.',
-      },
-      {
-        q: 'Kan den enkelte institution selv booke?',
-        a: 'Ja. Med en fast aftale kan hver institution ringe eller booke direkte, mens I bevarer overblikket.',
-      },
+    workplaces: [
+      'Bo- og døgntilbud',
+      'Specialskoler og specialbørnehaver',
+      'Aktivitets- og samværstilbud',
+      'Beskyttede værksteder',
+      'Aflastningstilbud',
     ],
+    laws: [
+      { ref: 'Serviceloven § 83', text: 'personlig og praktisk hjælp' },
+      { ref: 'Serviceloven § 85', text: 'socialpædagogisk bistand' },
+      { ref: 'Serviceloven § 97', text: 'ledsageordning' },
+      { ref: 'Serviceloven § 98', text: 'kontaktperson for døvblinde' },
+      { ref: 'Serviceloven §§ 103 og 104', text: 'beskyttet beskæftigelse og aktivitets- og samværstilbud' },
+    ],
+    image: 'fag-handicap',
+    imageAlt: 'Ung mand i kørestol, der griner sammen med en ung kvinde på en bænk i en park',
+  },
+  {
+    slug: 'aeldreomraadet-og-hjemmeplejen',
+    title: 'Ældreområdet og hjemmeplejen',
+    icon: 'houseHeart',
+    short: 'Indsatser for ældre borgere med behov for pleje, omsorg, praktisk hjælp og social støtte i hverdagen.',
+    metaDescription:
+      'Erfarne og omsorgsfulde vikarer til hjemmeplejen, plejecentre og ældretilbud – med fokus på livskvalitet, selvbestemmelse, tryghed og værdighed.',
+    lead: 'Indsatser for ældre borgere med behov for pleje, omsorg, praktisk hjælp og social støtte i hverdagen.',
+    body: [
+      'Vi tilbyder erfarne og omsorgsfulde vikarer, der understøtter livskvalitet, selvbestemmelse, tryghed og værdighed – både i hjemmeplejen, på plejecentre og i andre ældretilbud.',
+      'Vores vikarer tager udgangspunkt i den enkeltes ønsker og ressourcer og bidrager til en hverdag med nærvær, aktivitet og omsorg.',
+    ],
+    tasks: [
+      'Personlig pleje og praktisk hjælp',
+      'Omsorg, nærvær og socialt samvær',
+      'Rehabilitering og hverdagstræning',
+      'Støtte til borgere med demens',
+    ],
+    workplaces: ['Hjemmeplejen', 'Plejecentre og plejeboliger', 'Midlertidige pladser og aflastning', 'Aktivitets- og dagcentre'],
+    laws: [
+      { ref: 'Ældreloven', text: 'helhedspleje med personlig pleje, praktisk hjælp og genoptræning' },
+      { ref: 'Sundhedsloven § 138', text: 'hjemmesygepleje' },
+      { ref: 'Serviceloven § 84', text: 'afløsning og aflastning' },
+      { ref: 'Serviceloven § 107', text: 'midlertidigt ophold, fx aflastning' },
+    ],
+    image: 'fag-aeldre',
+    imageAlt: 'Ældre kvinde, der griner hjerteligt sammen med en medarbejder',
+  },
+  {
+    slug: 'sociale-og-paedagogiske-indsatser',
+    title: 'Sociale og pædagogiske indsatser',
+    icon: 'handshake',
+    short: 'Fleksible og målrettede indsatser, der støtter borgere i at håndtere sociale udfordringer.',
+    metaDescription:
+      'Vikarer til bostøtte, misbrugsindsatser, udsatte borgere og kriminalitetsforebyggende arbejde – fleksible og målrettede sociale og pædagogiske indsatser.',
+    lead: 'Fleksible og målrettede indsatser, der støtter borgere i at håndtere sociale udfordringer, skabe stabilitet og udvikle kompetencer i hverdagen.',
+    body: [
+      'Vi tilbyder kvalificerede vikarer til bl.a. bostøtte, misbrugsindsatser, udsatte borgere, kriminalitetsforebyggende arbejde og andre socialpædagogiske opgaver.',
+      'Vores medarbejdere møder borgerne med respekt og tålmodighed og arbejder målrettet med relationer, motivation og små, konkrete skridt mod forandring.',
+    ],
+    tasks: [
+      'Bostøtte og socialpædagogisk støtte',
+      'Støtte- og kontaktpersonforløb',
+      'Indsatser for borgere med misbrug',
+      'Opsøgende og kriminalitetsforebyggende arbejde',
+    ],
+    workplaces: [
+      'Forsorgshjem og herberger',
+      'Misbrugscentre og behandlingstilbud',
+      'Væresteder og aktivitetstilbud',
+      'Kommunale udsatteteams',
+    ],
+    laws: [
+      { ref: 'Serviceloven § 82 b', text: 'tidsbegrænset individuel støtte' },
+      { ref: 'Serviceloven § 85', text: 'socialpædagogisk bistand, fx bostøtte i eget hjem' },
+      { ref: 'Serviceloven § 99', text: 'støtte- og kontaktperson' },
+      { ref: 'Serviceloven § 101', text: 'social behandling af stofmisbrug' },
+      { ref: 'Serviceloven § 104', text: 'aktivitets- og samværstilbud' },
+    ],
+    image: 'fag-sociale-indsatser',
+    imageAlt: 'To unge, der sidder side om side på græsset, mens den ene har armen om den anden',
   },
 ];
 
-/** Kundetyper som en simpel liste (bruges i tekster og chips) */
-export const customers = customerTypes.map((c) => c.title);
+/** Fagområder i dropdown på "Bestil en vikar" */
+export const areaOptions = [...areas.map((a) => a.title), 'Andet / ved ikke'];
 
-/** Spørgsmål og svar – vises på /faq, forsiden og bliv vikar-siden */
+/** Faglig baggrund i dropdown på "Bliv vikar" */
+export const educations = [
+  'Pædagog',
+  'Socialpædagog',
+  'Pædagogisk assistent (PAU)',
+  'Social- og sundhedsassistent',
+  'Social- og sundhedshjælper',
+  'Sygeplejerske',
+  'Socialrådgiver',
+  'Ergoterapeut eller fysioterapeut',
+  'Lærer',
+  'Studerende på relevant uddannelse',
+  'Erfaring uden formel uddannelse',
+  'Andet',
+];
+
+/** Spørgsmål og svar – vises på /faq og udvalgte sider */
 export const faqs: { institutioner: Faq[]; vikarer: Faq[] } = {
   institutioner: [
     {
       q: 'Hvor hurtigt kan I skaffe en vikar?',
-      a: 'Ofte samme dag. Ring så tidligt som muligt ved akut behov – så gør vi alt, hvad vi kan, for at finde en vikar, der kan møde ind til aftalt tid. Ved længere forløb aftaler vi opstarten med jer.',
+      a: 'Ofte med meget kort varsel. Vi har åbent døgnet rundt, så ring så tidligt som muligt ved akut behov – så gør vi alt, hvad vi kan, for at finde en vikar, der kan møde ind til aftalt tid. Ved længere forløb aftaler vi opstarten med jer.',
+    },
+    {
+      q: 'Hvilke fagområder dækker I?',
+      a: 'Vi dækker hele social- og sundhedsområdet: dagtilbud, børn og unge, overvåget og støttet samvær, voksenområdet, handicap- og specialområdet, ældreområdet og hjemmeplejen samt sociale og pædagogiske indsatser.',
     },
     {
       q: 'Hvad koster en vikar?',
-      a: 'Prisen afhænger af faggruppe, tidspunkt og varighed. Kontakt os for et uforpligtende tilbud, så får I en klar pris, før I beslutter jer.',
+      a: 'Prisen afhænger af faglighed, tidspunkt og varighed. Kontakt os for et uforpligtende tilbud, så får I en klar pris, før I beslutter jer.',
     },
     {
-      q: 'Hvordan er vikarerne screenet?',
-      a: 'Alle vikarer har været til en personlig samtale hos os, vi har talt med deres referencer, og vi har indhentet børneattest på alle, der arbejder med børn og unge.',
+      q: 'Hvordan sikrer I kvaliteten?',
+      a: 'Alle vikarer har været til en personlig samtale hos os, vi har talt med deres referencer, og vi indhenter børne- og straffeattest, når opgaven kræver det. Vi matcher altid på faglighed, erfaring og målgruppe.',
     },
     {
       q: 'Kan vi få den samme vikar igen?',
-      a: 'Ja, så vidt det er muligt. Ved længere forløb prioriterer vi, at det er den samme vikar, der kommer – og mange institutioner har faste vikarer hos os.',
-    },
-    {
-      q: 'Hvad sker der, hvis vikaren ikke passer til os?',
-      a: 'Så vil vi gerne vide det med det samme. Vi tager en snak om, hvad der skal til, og finder en anden løsning, hvis det er nødvendigt.',
+      a: 'Ja, så vidt det er muligt. Ved længere forløb prioriterer vi, at det er den samme vikar, der kommer – det giver ro og kontinuitet for borgerne.',
     },
     {
       q: 'Kan vi lave en fast aftale?',
-      a: 'Ja. Vi indgår gerne faste aftaler med institutioner og kommuner, så I ved, hvem I skal ringe til, og hvad I kan forvente.',
+      a: 'Ja. Vi indgår gerne faste aftaler med institutioner, tilbud og kommuner, så I ved, hvem I skal ringe til, og hvad I kan forvente.',
     },
   ],
   vikarer: [
     {
-      q: 'Skal jeg være uddannet pædagog for at blive vikar?',
-      a: 'Nej. Vi søger både pædagoger, specialpædagoger, pædagogiske assistenter, studerende og medhjælpere med relevant erfaring.',
+      q: 'Hvem kan blive vikar hos jer?',
+      a: 'Vi søger blandt andre pædagoger, socialpædagoger, social- og sundhedsassistenter og -hjælpere, pædagogiske assistenter, sygeplejersker og studerende – samt erfarne medarbejdere uden formel uddannelse.',
     },
     {
       q: 'Hvor meget skal jeg arbejde?',
       a: 'Det bestemmer du selv. Du fortæller os, hvornår du kan arbejde, og så tilbyder vi dig vagter, der passer ind. Du kan altid sige nej tak.',
     },
     {
-      q: 'Hvordan får jeg tilbudt vagter?',
-      a: 'Vi kontakter dig på telefon eller sms, når vi har en vagt, der passer til dig. Ønsker du et længere vikariat, finder vi også gerne det.',
+      q: 'Hvilke vagter kan jeg få?',
+      a: 'Både dag-, aften-, nat- og weekendvagter – og både enkeltvagter og længere vikariater. Du vælger selv, hvad der passer til dig.',
     },
     {
-      q: 'Hvad med løn?',
-      a: 'Lønnen afhænger af din uddannelse og erfaring. Vi gennemgår løn og vilkår med dig til samtalen, så du ved præcis, hvad du kan forvente.',
+      q: 'Hvad med løn og vilkår?',
+      a: 'Vi tilbyder fair løn, korrekt vagtplanlægning og personlig kontakt. Lønnen afhænger af din uddannelse og erfaring, og vi gennemgår vilkårene med dig til samtalen.',
     },
     {
-      q: 'Skal jeg have en børneattest?',
-      a: 'Ja, hvis du skal arbejde med børn og unge. Vi indhenter den sammen med dig – det kræver blot dit samtykke med MitID.',
+      q: 'Skal jeg have en børne- eller straffeattest?',
+      a: 'Det afhænger af opgaven. Vi indhenter attesterne sammen med dig – det kræver blot dit samtykke med MitID.',
     },
     {
       q: 'Kan jeg være vikar ved siden af mit studie?',
@@ -484,31 +413,40 @@ export const faqs: { institutioner: Faq[]; vikarer: Faq[] } = {
 export interface NavItem {
   label: string;
   href: string;
-  children?: { label: string; href: string; text?: string; icon?: IconName }[];
+  children?: { label: string; href: string; icon?: IconName }[];
+  /** Tekst på "Se alle"-linket nederst i undermenuen (vises kun, hvis href ikke er blandt børnene) */
+  allLabel?: string;
 }
 
 /** Hovedmenu */
 export const nav: NavItem[] = [
+  { label: 'Forside', href: '/' },
   {
-    label: 'Ydelser',
-    href: '/ydelser',
-    children: services.map((s) => ({ label: s.title, href: `/ydelser/${s.slug}`, icon: s.icon })),
-  },
-  {
-    label: 'Hvem vi hjælper',
-    href: '/kunder',
-    children: customerTypes.map((c) => ({ label: c.title, href: `/kunder/${c.slug}`, icon: c.icon })),
+    label: 'Til institutioner',
+    href: '/bestil-vikar',
+    children: [
+      { label: 'Bestil en vikar', href: '/bestil-vikar', icon: 'calendarCheck' },
+      { label: 'Sådan arbejder vi', href: '/saadan-arbejder-vi', icon: 'compass' },
+      { label: 'Spørgsmål og svar', href: '/faq', icon: 'message' },
+    ],
   },
   { label: 'Bliv vikar', href: '/bliv-vikar' },
-  { label: 'Viden', href: '/viden' },
   {
     label: 'Om os',
     href: '/om-os',
     children: [
-      { label: 'Om os', href: '/om-os', icon: 'heart' },
-      { label: 'Sådan arbejder vi', href: '/saadan-arbejder-vi', icon: 'compass' },
-      { label: 'Spørgsmål og svar', href: '/faq', icon: 'message' },
+      { label: 'Hvem er vi?', href: '/om-os', icon: 'usersGroup' },
+      { label: 'Vores tilgang', href: '/om-os#tilgang', icon: 'target' },
+      { label: 'Vores værdier', href: '/om-os#vaerdier', icon: 'heart' },
+      { label: 'Vores netværk', href: '/om-os#netvaerk', icon: 'network' },
+      { label: 'Viden og gode råd', href: '/viden', icon: 'bookOpen' },
     ],
+  },
+  {
+    label: 'Vores fagområder',
+    href: '/fagomraader',
+    allLabel: 'Se alle fagområder',
+    children: areas.map((a) => ({ label: a.title, href: `/fagomraader/${a.slug}`, icon: a.icon })),
   },
   { label: 'Kontakt', href: '/kontakt' },
 ];

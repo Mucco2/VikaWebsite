@@ -1,18 +1,18 @@
 ---
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { site, services, customerTypes, phoneHref, emailHref, withBase } from '../config/site';
+import { site, areas, telHref, emailHref, withBase } from '../config/site';
 import type { IconName } from '../lib/icons';
 
 const year = new Date().getFullYear();
 
 const shortcuts = [
-  { label: 'Book en vikar', href: '/book-vikar' },
+  { label: 'Bestil en vikar', href: '/bestil-vikar' },
   { label: 'Bliv vikar', href: '/bliv-vikar' },
   { label: 'Sådan arbejder vi', href: '/saadan-arbejder-vi' },
-  { label: 'Viden og artikler', href: '/viden' },
-  { label: 'Spørgsmål og svar', href: '/faq' },
   { label: 'Om os', href: '/om-os' },
+  { label: 'Viden og gode råd', href: '/viden' },
+  { label: 'Spørgsmål og svar', href: '/faq' },
   { label: 'Kontakt', href: '/kontakt' },
 ];
 
@@ -24,32 +24,20 @@ const socials = (
   ] satisfies { name: string; icon: IconName; href: string }[]
 ).filter((s) => s.href);
 
-const linkClass = 'text-muted transition-colors hover:text-brand-700';
+const linkClass = 'text-white/75 transition-colors hover:text-white';
 ---
 
-<footer class="border-t border-line bg-white">
+<footer class="bg-pine-800 text-white">
   <div class="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
     <div class="lg:col-span-4">
-      <a href={withBase('/')} class="text-ink" aria-label={`${site.name} – forside`}><Logo /></a>
-      <p class="prose-text mt-5 max-w-xs text-[0.95rem]">
-        Pædagogiske vikarer til daginstitutioner, skoler, specialskoler, bosteder og kommuner.
+      <a href={withBase('/')} class="inline-block" aria-label={`${site.name} – forside`}>
+        <Logo inverted class="h-14 w-auto" />
+      </a>
+      <p class="mt-5 text-sm font-bold tracking-[0.12em] text-brand-300 uppercase">{site.tagline}</p>
+      <p class="mt-3 max-w-xs leading-relaxed text-white/75">
+        Et socialfagligt vikarbureau med bred faglighed, stærke kompetencer og et fælles engagement i arbejdet med
+        mennesker.
       </p>
-      <ul class="mt-6 space-y-3 text-[0.95rem]">
-        <li>
-          <a href={phoneHref} class="inline-flex items-center gap-3 font-semibold text-ink transition-colors hover:text-brand-700">
-            <Icon name="phone" class="size-4 text-brand-600" />{site.phone}
-          </a>
-        </li>
-        <li>
-          <a href={emailHref} class={`inline-flex items-center gap-3 ${linkClass}`}>
-            <Icon name="mail" class="size-4 text-brand-600" />{site.email}
-          </a>
-        </li>
-        <li class="flex items-start gap-3 text-muted">
-          <Icon name="mapPin" class="mt-0.5 size-4 shrink-0 text-brand-600" />
-          <address class="not-italic">{site.address}</address>
-        </li>
-      </ul>
       {
         socials.length > 0 && (
           <ul class="mt-6 flex gap-2">
@@ -58,7 +46,7 @@ const linkClass = 'text-muted transition-colors hover:text-brand-700';
                 <a
                   href={s.href}
                   rel="noopener"
-                  class="inline-flex size-10 items-center justify-center rounded-full bg-brand-50 text-brand-700 transition-colors hover:bg-brand-100"
+                  class="inline-flex size-10 items-center justify-center rounded-lg bg-white/10 text-white transition-colors hover:bg-white/20"
                 >
                   <Icon name={s.icon} class="size-4" />
                   <span class="sr-only">{s.name}</span>
@@ -70,39 +58,58 @@ const linkClass = 'text-muted transition-colors hover:text-brand-700';
       }
     </div>
 
+    <div class="lg:col-span-3">
+      <h2 class="text-base font-bold text-white">Kontakt</h2>
+      <ul class="mt-4 space-y-3">
+        {
+          site.phones.map((phone) => (
+            <li>
+              <a href={telHref(phone)} class="inline-flex items-center gap-3 font-semibold text-white hover:text-brand-200">
+                <Icon name="phone" class="size-4 text-brand-300" />
+                {phone}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={emailHref} class={`inline-flex items-center gap-3 ${linkClass}`}>
+            <Icon name="mail" class="size-4 text-brand-300" />
+            {site.email}
+          </a>
+        </li>
+        <li class="flex items-center gap-3 text-white/75">
+          <Icon name="clock" class="size-4 text-brand-300" />
+          Åbent {site.availability}
+        </li>
+        {
+          site.address && (
+            <li class="flex items-start gap-3 text-white/75">
+              <Icon name="mapPin" class="mt-1 size-4 shrink-0 text-brand-300" />
+              <address class="not-italic">{site.address}</address>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+
+    <div class="lg:col-span-3">
+      <h2 class="text-base font-bold text-white">Vores fagområder</h2>
+      <ul class="mt-4 space-y-2.5">
+        {
+          areas.map((area) => (
+            <li>
+              <a href={withBase(`/fagomraader/${area.slug}`)} class={linkClass}>
+                {area.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
     <div class="lg:col-span-2">
-      <h2 class="text-sm font-semibold text-ink">Ydelser</h2>
-      <ul class="mt-4 space-y-3 text-[0.95rem]">
-        {
-          services.map((s) => (
-            <li>
-              <a href={withBase(`/ydelser/${s.slug}`)} class={linkClass}>
-                {s.title}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <div class="lg:col-span-3">
-      <h2 class="text-sm font-semibold text-ink">Hvem vi hjælper</h2>
-      <ul class="mt-4 space-y-3 text-[0.95rem]">
-        {
-          customerTypes.map((c) => (
-            <li>
-              <a href={withBase(`/kunder/${c.slug}`)} class={linkClass}>
-                {c.title}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <div class="lg:col-span-3">
-      <h2 class="text-sm font-semibold text-ink">Genveje</h2>
-      <ul class="mt-4 space-y-3 text-[0.95rem]">
+      <h2 class="text-base font-bold text-white">Genveje</h2>
+      <ul class="mt-4 space-y-2.5">
         {
           shortcuts.map((item) => (
             <li>
@@ -116,12 +123,12 @@ const linkClass = 'text-muted transition-colors hover:text-brand-700';
     </div>
   </div>
 
-  <div class="border-t border-line">
-    <div class="container-page flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-      <p>&copy; {year} {site.name} · CVR {site.cvr}</p>
+  <div class="border-t border-white/10">
+    <div class="container-page flex flex-col gap-2 py-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} {site.name}{site.cvr && ` · CVR ${site.cvr}`}</p>
       <ul class="flex flex-wrap gap-x-6 gap-y-2">
-        <li><a href={withBase('/privatlivspolitik')} class="transition-colors hover:text-brand-700">Privatlivspolitik</a></li>
-        <li><a href={withBase('/faq')} class="transition-colors hover:text-brand-700">Spørgsmål og svar</a></li>
+        <li><a href={withBase('/privatlivspolitik')} class="transition-colors hover:text-white">Privatlivspolitik</a></li>
+        <li><a href={withBase('/kontakt')} class="transition-colors hover:text-white">Kontakt</a></li>
       </ul>
     </div>
   </div>

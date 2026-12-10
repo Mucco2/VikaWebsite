@@ -3,6 +3,7 @@
  * Fælles formular-wrapper. Kobles automatisk på Netlify Forms eller Formspree
  * afhængigt af `forms.provider` i src/config/site.ts.
  */
+import Icon from '../Icon.astro';
 import { forms, withBase } from '../../config/site';
 
 interface Props {
@@ -42,20 +43,24 @@ const action = isNetlify ? successPage : forms.formspree[endpoint];
     </label>
   </p>
 
-  <div class="grid gap-6 sm:grid-cols-2">
+  <div class="grid gap-x-5 gap-y-5 sm:grid-cols-2">
     <slot />
   </div>
 
-  <div data-form-status role="alert" class="mt-6 hidden rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-danger">
-  </div>
+  <div data-form-status role="alert" class="mt-6 hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-danger"></div>
 
-  <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-    <button type="submit" class="btn btn-primary" data-submit>{submitLabel}</button>
-    <p class="text-sm text-muted sm:max-w-xs sm:text-right">
-      Vi behandler dine oplysninger fortroligt. Læs vores <a href={withBase('/privatlivspolitik')} class="text-link font-medium"
-        >privatlivspolitik</a
-      >.
+  <div class="mt-7 flex flex-col-reverse gap-5 sm:flex-row sm:items-center sm:justify-between">
+    <p class="flex items-start gap-2.5 text-sm leading-snug text-muted sm:max-w-sm">
+      <Icon name="lock" class="mt-0.5 size-4 shrink-0 text-brand-600" />
+      <span>
+        Dine oplysninger behandles fortroligt og i henhold til gældende GDPR. Læs vores{' '}
+        <a href={withBase('/privatlivspolitik')} class="text-link font-medium">privatlivspolitik</a>.
+      </span>
     </p>
+    <button type="submit" class="btn btn-primary shrink-0" data-submit>
+      <Icon name="send" class="size-4" />
+      <span data-submit-label>{submitLabel}</span>
+    </button>
   </div>
 </form>
 

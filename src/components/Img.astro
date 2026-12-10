@@ -1,7 +1,7 @@
 ---
 /**
  * Optimeret billede fra src/assets/images/ (AVIF/WebP i flere størrelser).
- * Brug: <Img name="service-paedagoger" alt="…" class="aspect-[4/3] w-full object-cover" />
+ * Brug: <Img name="fag-dagtilbud" alt="…" class="aspect-[4/3] w-full object-cover" />
  * Findes billedet ikke, vises en rolig farveflade i stedet.
  */
 import { Picture } from 'astro:assets';
@@ -11,6 +11,7 @@ interface Props {
   name: string;
   alt: string;
   class?: string;
+  style?: string;
   /** Hvor bredt billedet vises – hjælper browseren med at vælge den rette størrelse */
   sizes?: string;
   widths?: number[];
@@ -22,6 +23,7 @@ const {
   name,
   alt,
   class: className,
+  style,
   sizes = '(min-width: 1024px) 50vw, 100vw',
   widths = [480, 800, 1200, 1600, 2000],
   priority = false,
@@ -42,12 +44,13 @@ if (src && !usable.includes(src.width) && src.width < Math.max(...widths)) usabl
       formats={['avif', 'webp']}
       quality={72}
       class={className}
+      style={style}
       loading={priority ? 'eager' : 'lazy'}
       fetchpriority={priority ? 'high' : undefined}
       decoding="async"
       pictureAttributes={{ class: 'contents' }}
     />
   ) : (
-    <div class:list={[className, 'bg-brand-100']} role={alt ? 'img' : undefined} aria-label={alt || undefined} />
+    <div class:list={[className, 'bg-brand-100']} style={style} role={alt ? 'img' : undefined} aria-label={alt || undefined} />
   )
 }

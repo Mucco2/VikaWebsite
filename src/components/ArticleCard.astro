@@ -37,7 +37,7 @@ const { title, description, date, image, audience } = article.data;
   </div>
   <div class:list={['flex flex-1 flex-col p-7', featured && 'lg:justify-center lg:p-10']}>
     <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
-      <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">{audienceLabel[audience]}</span>
+      <span class="rounded-md bg-mint px-2.5 py-1 text-xs font-bold text-brand-700">{audienceLabel[audience]}</span>
       <time datetime={date.toISOString()}>{formatDate(date)}</time>
     </p>
     <Heading

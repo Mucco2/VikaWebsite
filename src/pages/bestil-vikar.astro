@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Steps from '../components/Steps.astro';
+import Form from '../components/forms/Form.astro';
+import Field from '../components/forms/Field.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { site, areaOptions, phoneHref, withBase } from '../config/site';
+import type { IconName } from '../lib/icons';
+
+const benefits: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'zap', title: 'Hurtig og nem bestilling', text: 'Få en vikar, når I har brug for det – ofte med kort varsel.' },
+  {
+    icon: 'usersGroup',
+    title: 'Kvalificerede vikarer',
+    text: 'Erfarne og fagligt kompetente inden for social- og sundhedsområdet.',
+  },
+  {
+    icon: 'calendarDays',
+    title: 'Fleksible løsninger',
+    text: 'Enkelte vagter, vikariater eller længere forløb – vi tilpasser os jeres behov.',
+  },
+  {
+    icon: 'shield',
+    title: 'Tryg og stabil drift',
+    text: 'Vi sikrer høj faglighed, kontinuitet og et godt match til jeres institution.',
+  },
+];
+
+const steps: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'message', title: 'I kontakter os', text: 'Send formularen eller ring. Fortæl, hvem I mangler, hvornår og hvor længe.' },
+  { icon: 'search', title: 'Vi matcher', text: 'Vi finder en vikar med den rette faglighed og erfaring med jeres målgruppe.' },
+  { icon: 'checkCircle', title: 'Vikaren møder ind', text: 'I får besked om, hvem der kommer. Bagefter følger vi op på samarbejdet.' },
+];
+
+const phonePattern = '^\\+?[0-9\\s\\-]{8,16}$';
+const phoneMessage = 'Indtast et gyldigt telefonnummer med mindst 8 cifre.';
+---
+
+<BaseLayout
+  title="Til institutioner – Bestil en vikar"
+  description="Bestil en faglig vikar til social- og sundhedsområdet. Hurtig og nem bestilling, kvalificerede vikarer og fleksible løsninger – døgnet rundt."
+  image="bestil-vikar"
+  callBar={false}
+>
+  <PageHero
+    title="Til institutioner – Bestil en vikar"
+    text="Har I brug for en dygtig, engageret og fleksibel vikar? Vi står klar til at hjælpe – hurtigt, nemt og professionelt."
+    image="bestil-vikar"
+    imageAlt="Smilende medarbejder i en uformel samtale med en kollega"
+    imagePosition="center 30%"
+  />
+
+  <section class="bg-mist py-12 sm:py-16" aria-labelledby="bestil-titel">
+    <div class="container-page grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Fordele -->
+      <aside class="space-y-4 lg:col-span-4" aria-label="Derfor skal I bestille hos os">
+        <ul class="space-y-4">
+          {
+            benefits.map((b) => (
+              <li class="flex gap-4 rounded-xl bg-white p-5 shadow-soft ring-1 ring-line" data-reveal>
+                <span class="icon-tile">
+                  <Icon name={b.icon} class="size-6" strokeWidth={1.6} />
+                </span>
+                <div>
+                  <h2 class="font-bold">{b.title}</h2>
+                  <p class="mt-1 leading-snug text-muted">{b.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="rounded-xl bg-pine-800 p-6 text-white" data-reveal>
+          <p class="flex items-center gap-2 font-bold">
+            <Icon name="clock" class="size-5 text-brand-300" />
+            Akut behov?
+          </p>
+          <p class="mt-1.5 leading-snug text-white/80">Vi har åbent døgnet rundt. Ved akutte vagter er det hurtigst at ringe.</p>
+          <a href={phoneHref} class="btn btn-light mt-4 w-full">
+            <Icon name="phone" class="size-4" />
+            Ring {site.phone}
+          </a>
+        </div>
+      </aside>
+
+      <!-- Formular -->
+      <div class="card p-6 sm:p-9 lg:col-span-8" data-reveal>
+        <div class="flex items-center gap-3">
+          <Icon name="calendarDays" class="size-8 text-brand-600" strokeWidth={1.6} />
+          <h2 id="bestil-titel" class="text-[1.7rem] font-bold">Bestil en vikar</h2>
+        </div>
+        <p class="prose-text mt-1 mb-7">Udfyld formularen, så vender vi hurtigt tilbage med en løsning.</p>
+        <Form name="bestil-vikar" endpoint="booking" submitLabel="Send forespørgsel">
+          <Field
+            label="Institution / afdeling"
+            name="institution"
+            required
+            autocomplete="organization"
+            placeholder="Fx Bosted Solbakken"
+            icon="building"
+          />
+          <Field label="Kontaktperson" name="kontaktperson" required autocomplete="name" placeholder="Dit navn" icon="user" />
+          <Field
+            label="Telefon"
+            name="telefon"
+            type="tel"
+            required
+            autocomplete="tel"
+            placeholder="Dit telefonnummer"
+            icon="phone"
+            pattern={phonePattern}
+            patternMessage={phoneMessage}
+          />
+          <Field label="E-mail" name="email" type="email" required autocomplete="email" placeholder="Din e-mail" icon="mail" />
+          <Field
+            label="Fagområde"
+            name="fagomraade"
+            type="select"
+            required
+            options={areaOptions}
+            placeholder="Vælg fagområde"
+            icon="layers"
+          />
+          <Field
+            label="Ønsket periode"
+            name="periode"
+            required
+            placeholder="Fx 12.–16. januar eller fra 1. februar"
+            icon="calendarDays"
+          />
+          <Field
+            label="Beskriv jeres behov"
+            name="behov"
+            type="textarea"
+            required
+            class="sm:col-span-2"
+            placeholder="Fx vagttype, antal vikarer, faglige kompetencer eller særlige hensyn"
+            icon="pencil"
+          />
+        </Form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sådan foregår det -->
+  <section class="section" aria-labelledby="saadan-titel">
+    <div class="container-page">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <h2 id="saadan-titel" class="h2 rule rule-center">Sådan foregår det</h2>
+        <p class="lead mt-5">Fra henvendelse til vikar i tre enkle trin.</p>
+      </div>
+      <Steps steps={steps} class="mt-14" />
+      <p class="mt-12 text-center" data-reveal>
+        <a href={withBase('/saadan-arbejder-vi')} class="text-link">Læs mere om, hvordan vi arbejder</a>
+      </p>
+    </div>
+  </section>
+
+  <ContactBand
+    title="Har I spørgsmål?"
+    text="Vil I høre mere om priser, faste aftaler eller et samarbejde? Ring eller skriv – så tager vi en uforpligtende snak."
+    class="pb-16 sm:pb-24"
+  />
+</BaseLayout>
