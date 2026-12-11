@@ -6,7 +6,7 @@ Udskift gerne billederne med jeres egne: læg en ny fil med samme navn i denne m
 
 | Fil | Bruges på | Fotograf | Original | Licens |
 |---|---|---|---|---|
-| forside-hero.jpg | Forsiden (top) | – | https://www.pexels.com/photo/man-and-woman-sitting-on-the-couch-7345460/ | Pexels License |
+| forside-hero.jpg | Forsiden (top) | – | https://www.pexels.com/photo/woman-talking-to-a-blind-man-7694429/ | Pexels License |
 | haender.jpg | Forsiden (Hvem er vi?), Om os | Tymur Khakimov | https://www.pexels.com/photo/close-up-of-people-putting-hands-together-as-an-act-of-motivation-6564339/ | Pexels License |
 | hjerte.jpg | Vores fagområder (top) | – | https://www.pexels.com/photo/hands-forming-a-heart-shape-14111878/ | Pexels License |
 | fag-dagtilbud.jpg | Dagtilbud og daginstitutioner | Ksenia Chernaya | https://www.pexels.com/photo/kids-reading-book-in-the-school-8535173/ | Pexels License |
