@@ -134,7 +134,7 @@ Alle billeder ligger i `src/assets/images/`. Astro laver automatisk små, hurtig
 
 - **Udskift et billede:** læg en ny fil med **samme navn** i mappen (fx `fag-aeldre.jpg`). Liggende format, gerne mindst 2000 px bredt.
 - **Husk alt-teksten:** beskrivelsen af billedet står ved siden af billednavnet (`imageAlt` i `site.ts` eller `imageAlt`/`alt` i sidefilen).
-- Billederne på forsiden, Bestil en vikar, Bliv vikar, Om os, Kontakt og fagområderne er klippet ud af designskitserne. Skitserne er kun 470 px brede, så billederne er forstørret 4× med Real-ESRGAN. **Har I de originale billedfiler, så læg dem ind med samme navn – så bliver de skarpere.**
+- Billederne på forsiden, Bestil en vikar, Bliv vikar, Om os, Kontakt og fagområderne er klippet ud af designskitserne. Skitserne er kun 470 px brede, så billederne er forstørret 4× med AI (Remacri-modellen i Real-ESRGAN), og ansigterne er gendannet med GFPGAN. **Har I de originale billedfiler, så læg dem ind med samme navn – så bliver de skarpere.**
 - De øvrige billeder (artikler og *Sådan arbejder vi*) er gratis fotos fra Pexels. Se `src/assets/images/CREDITS.md`. Husk samtykke fra dem, der er med på billedet, når I bruger jeres egne.
 
 ### Artikler (Viden)

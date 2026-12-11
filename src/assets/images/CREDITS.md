@@ -2,7 +2,7 @@
 
 ## Billeder fra designskitserne
 
-Disse billeder er klippet ud af kundens designskitser (mappen `design/`) og forstørret 4× med Real-ESRGAN, fordi skitserne kun er 470 px brede. Har I de originale billedfiler, så læg dem ind med samme filnavn – de bliver skarpere.
+Disse billeder er klippet ud af kundens designskitser (mappen `design/`). Skitserne er kun 470 px brede, så billederne er forstørret 4× med AI (Remacri-modellen i Real-ESRGAN), og ansigterne er gendannet med GFPGAN 1.4. Har I de originale billedfiler, så læg dem ind med samme filnavn – de bliver skarpere.
 
 | Fil | Bruges på | Skitse |
 |---|---|---|
