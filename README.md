@@ -3,6 +3,8 @@
 Hjemmeside for **Social Specialister VIKAR (SSV)** – vikarer til social- og sundhedsområdet.
 Bygget med [Astro](https://astro.build) og [Tailwind CSS](https://tailwindcss.com) efter designskitserne i mappen `design/`.
 
+**Se siden:** <https://mucco2.github.io/VikaWebsite/> (forhåndsvisning på GitHub Pages – opdateres automatisk ved hvert push til `main`)
+
 ## Kør projektet lokalt
 
 Kræver Node.js 22 eller nyere.
@@ -115,7 +117,7 @@ Kør `npm run build`. Den færdige side ligger i `dist/` og kan hostes alle sted
 - **Netlify:** Forbind jeres Git-repo. `netlify.toml` er allerede sat op (build: `npm run build`, mappe: `dist`).
 - **Vercel:** Importér repoet. Astro bliver genkendt automatisk. Husk at bruge Formspree til formularerne.
 - **Cloudflare Pages:** Build command `npm run build`, output directory `dist`, og miljøvariablen `NODE_VERSION=22`. Brug Formspree til formularerne.
-- **GitHub Pages:** Gå til *Settings → Pages* i repoet, og vælg **Source: GitHub Actions**. Så bygger `.github/workflows/deploy.yml` siden ved hvert push til `main`. Interne links skal skrives med `withBase('/sti')` fra `site.ts` (links i artikler rettes automatisk). Brug Formspree til formularerne.
+- **GitHub Pages (sat op):** Forhåndsvisningen på <https://mucco2.github.io/VikaWebsite/> bygges af `.github/workflows/deploy.yml` ved hvert push til `main` (kræver *Settings → Pages → Source: GitHub Actions*, som allerede er slået til). Siden ligger under `/VikaWebsite/`, så interne links skal skrives med `withBase('/sti')` fra `site.ts` (links i artikler rettes automatisk). **Formularerne virker ikke på GitHub Pages**, så længe `forms.provider` står til `'netlify'`: skift til `'formspree'`, hvis de skal kunne sendes derfra.
 
 **Delingsbillede (Open Graph):** Hver side bruger automatisk sit eget billede, beskåret til 1200×630. Sider uden billede bruger `public/og-image.png` – kør `npm run og` for at lave det på ny.
 
