@@ -5,31 +5,64 @@ Bygget med [Astro](https://astro.build) og [Tailwind CSS](https://tailwindcss.co
 
 **Se siden:** <https://mucco2.github.io/VikaWebsite/> (forhåndsvisning på GitHub Pages – opdateres automatisk ved hvert push til `main`)
 
-## Designskitser
+## Sådan ser siden ud
 
-Siden er bygget efter kundens skitser i mappen `design/`. Klik på et billede for at se det i fuld størrelse.
+Skærmbilleder af den færdige side. Klik på et billede for at se det i fuld størrelse.
 
-| Forside | Bestil en vikar | Bliv vikar | Om os |
-| :---: | :---: | :---: | :---: |
-| [<img src="design/01-forside.webp" width="180" alt="Skitse: Forside">](design/01-forside.webp) | [<img src="design/02-til-institutioner-bestil-vikar.webp" width="180" alt="Skitse: Til institutioner – Bestil en vikar">](design/02-til-institutioner-bestil-vikar.webp) | [<img src="design/03-bliv-vikar.webp" width="180" alt="Skitse: Bliv vikar">](design/03-bliv-vikar.webp) | [<img src="design/04-om-os.webp" width="180" alt="Skitse: Om os">](design/04-om-os.webp) |
-| `/` | `/bestil-vikar` | `/bliv-vikar` | `/om-os` |
+<table>
+  <tr>
+    <th width="50%">Forside – toppen</th>
+    <th width="50%">Forside – fagområder, værdier og "Hvem er vi?"</th>
+  </tr>
+  <tr>
+    <td valign="top"><a href="docs/skaermbilleder/forside-top.webp"><img src="docs/skaermbilleder/forside-top.webp" alt="Forsiden: menu og topbillede med overskriften Faglige vikarer til social- og sundhedsområdet"></a></td>
+    <td valign="top"><a href="docs/skaermbilleder/forside-fagomraader-og-hvem-er-vi.webp"><img src="docs/skaermbilleder/forside-fagomraader-og-hvem-er-vi.webp" alt="Forsiden: de 7 fagområder som ikoner, den grønne værdibjælke og afsnittet Hvem er vi?"></a></td>
+  </tr>
+  <tr>
+    <th>Forside – vores fagområder</th>
+    <th>Forside – bunden og footeren</th>
+  </tr>
+  <tr>
+    <td valign="top"><a href="docs/skaermbilleder/forside-fagomraader.webp"><img src="docs/skaermbilleder/forside-fagomraader.webp" alt="Forsiden: kort med billede for hvert af de 7 fagområder"></a></td>
+    <td valign="top"><a href="docs/skaermbilleder/forside-bund-og-footer.webp"><img src="docs/skaermbilleder/forside-bund-og-footer.webp" alt="Forsiden: Kom i gang, Kontakt os i dag og footeren"></a></td>
+  </tr>
+  <tr>
+    <th>Til institutioner – Bestil en vikar</th>
+    <th>Bliv vikar</th>
+  </tr>
+  <tr>
+    <td valign="top"><a href="docs/skaermbilleder/bestil-vikar.webp"><img src="docs/skaermbilleder/bestil-vikar.webp" alt="Siden Bestil en vikar med fordele og bestillingsformular"></a></td>
+    <td valign="top"><a href="docs/skaermbilleder/bliv-vikar.webp"><img src="docs/skaermbilleder/bliv-vikar.webp" alt="Siden Bliv vikar med fordele og ansøgningsformular"></a></td>
+  </tr>
+  <tr>
+    <th>Om os</th>
+    <th>Om os – tilgang og værdier</th>
+  </tr>
+  <tr>
+    <td valign="top"><a href="docs/skaermbilleder/om-os.webp"><img src="docs/skaermbilleder/om-os.webp" alt="Siden Om os med afsnittet Hvem er vi?"></a></td>
+    <td valign="top"><a href="docs/skaermbilleder/om-os-tilgang-og-vaerdier.webp"><img src="docs/skaermbilleder/om-os-tilgang-og-vaerdier.webp" alt="Om os: Vores tilgang og Vores værdier"></a></td>
+  </tr>
+  <tr>
+    <th>Fagområde (her: Handicap- og specialområdet)</th>
+    <th>Kontakt</th>
+  </tr>
+  <tr>
+    <td valign="top"><a href="docs/skaermbilleder/fagomraade-handicap.webp"><img src="docs/skaermbilleder/fagomraade-handicap.webp" alt="Fagområdesiden Handicap- og specialområdet med menu over alle fagområder og relevant lovgivning"></a></td>
+    <td valign="top"><a href="docs/skaermbilleder/kontakt.webp"><img src="docs/skaermbilleder/kontakt.webp" alt="Kontaktsiden med telefonnumre, e-mail og kontaktformular"></a></td>
+  </tr>
+</table>
 
-| Kontakt | Logo |
-| :---: | :---: |
-| [<img src="design/05-kontakt.webp" width="180" alt="Skitse: Kontakt">](design/05-kontakt.webp) | [<img src="design/logo.webp" width="180" alt="Skitse: Logo">](design/logo.webp) |
-| `/kontakt` | `public/logo*.svg` |
+**På mobil** (med fast bjælke nederst: "Ring til os" og "Bestil vikar")
 
-**Vores fagområder** (`/fagomraader/<slug>`)
+<p>
+  <a href="docs/skaermbilleder/mobil-forside.webp"><img src="docs/skaermbilleder/mobil-forside.webp" width="260" alt="Forsiden på mobil"></a>
+  &nbsp;
+  <a href="docs/skaermbilleder/mobil-fagomraade.webp"><img src="docs/skaermbilleder/mobil-fagomraade.webp" width="260" alt="Fagområdesiden Børn og unge på mobil"></a>
+</p>
 
-| 1. Dagtilbud og daginstitutioner | 2. Børn og unge | 3. Overvåget og støttet samvær | 4. Voksenområdet |
-| :---: | :---: | :---: | :---: |
-| [<img src="design/fagomraade-1-dagtilbud.webp" width="180" alt="Skitse: Dagtilbud og daginstitutioner">](design/fagomraade-1-dagtilbud.webp) | [<img src="design/fagomraade-2-boern-og-unge.webp" width="180" alt="Skitse: Børn og unge">](design/fagomraade-2-boern-og-unge.webp) | [<img src="design/fagomraade-3-samvaer.webp" width="180" alt="Skitse: Overvåget og støttet samvær">](design/fagomraade-3-samvaer.webp) | [<img src="design/fagomraade-4-voksenomraadet.webp" width="180" alt="Skitse: Voksenområdet">](design/fagomraade-4-voksenomraadet.webp) |
+### Designskitser
 
-| 5. Handicap- og specialområdet | 6. Ældreområdet og hjemmeplejen | 7. Sociale og pædagogiske indsatser |
-| :---: | :---: | :---: |
-| [<img src="design/fagomraade-5-handicap.webp" width="180" alt="Skitse: Handicap- og specialområdet">](design/fagomraade-5-handicap.webp) | [<img src="design/fagomraade-6-aeldreomraadet.webp" width="180" alt="Skitse: Ældreområdet og hjemmeplejen">](design/fagomraade-6-aeldreomraadet.webp) | [<img src="design/fagomraade-7-sociale-indsatser.webp" width="180" alt="Skitse: Sociale og pædagogiske indsatser">](design/fagomraade-7-sociale-indsatser.webp) |
-
-**Afvigelser fra skitserne:**
+Siden er bygget efter kundens skitser, som ligger i mappen `design/`. Her afviger siden fra skitserne:
 
 - Telefonnumre og e-mail er taget fra kontaktsiden (40 25 85 39 / 22 52 12 66, kontakt@ssv.dk). Forsiden i skitsen viste andre numre.
 - Lovhenvisningerne er opdateret, fordi nogle i skitserne var forældede: børneområdet følger nu Barnets lov (fra 2024), og ældreområdet følger Ældreloven (fra 1. juli 2025). Kunden bør gennemgå dem.
