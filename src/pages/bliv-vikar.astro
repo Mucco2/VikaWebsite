@@ -2,12 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import Steps from '../components/Steps.astro';
-import FaqList from '../components/FaqList.astro';
-import AreaTiles from '../components/AreaTiles.astro';
 import Form from '../components/forms/Form.astro';
 import Field from '../components/forms/Field.astro';
-import { site, faqs, educations, withBase } from '../config/site';
+import { site, educations, withBase } from '../config/site';
 import type { IconName } from '../lib/icons';
 
 const benefits: { icon: IconName; title: string; text: string }[] = [
@@ -16,13 +13,6 @@ const benefits: { icon: IconName; title: string; text: string }[] = [
   { icon: 'award', title: 'Faglig udvikling', text: 'Du får erfaring på tværs af forskellige fagområder.' },
   { icon: 'usersGroup', title: 'Stærkt fællesskab', text: 'Du bliver en del af et engageret og støttende team.' },
   { icon: 'heart', title: 'Ordentlige vilkår', text: 'Vi tilbyder fair løn, korrekt vagtplanlægning og personlig kontakt.' },
-];
-
-const steps: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'send', title: 'Send ansøgning', text: 'Udfyld formularen og vedhæft gerne dit CV. Det tager kun et par minutter.' },
-  { icon: 'message', title: 'Uforpligtende samtale', text: 'Vi kontakter dig hurtigst muligt og taler om din erfaring og dine ønsker.' },
-  { icon: 'fileCheck', title: 'Referencer og attester', text: 'Vi taler med dine referencer og indhenter de nødvendige attester – med dit samtykke.' },
-  { icon: 'sun', title: 'Første vagt', text: 'Du får en god introduktion og tilbudt vagter, der passer til dig.' },
 ];
 
 const phonePattern = '^\\+?[0-9\\s\\-]{8,16}$';
@@ -36,31 +26,23 @@ const phoneMessage = 'Indtast et gyldigt telefonnummer med mindst 8 cifre.';
 >
   <PageHero
     title={`Bliv vikar hos ${site.name}`}
+    lines={['Bliv vikar hos', site.name]}
     text="Brænder du for det social- og sundhedsfaglige område? Bliv en del af vores vikarteam – og gør en forskel, der hvor der er brug for dig."
     image="bliv-vikar"
-    imageAlt="Smilende medarbejder på hug ved en pige, der maler ved et staffeli udenfor"
-    imagePosition="center 30%"
-  >
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <a href="#ansoeg" class="btn btn-primary">
-        <Icon name="send" class="size-4" />
-        Ansøg nu
-      </a>
-      <a href="#saadan" class="btn btn-outline">Sådan bliver du vikar</a>
-    </div>
-  </PageHero>
+    imageAlt="Smilende medarbejder i SSV-trøje i samtale med en ung mand udenfor"
+  />
 
-  <section id="ansoeg" class="bg-mist py-12 sm:py-16" aria-labelledby="ansoeg-titel">
+  <section id="ansoeg" class="bg-white py-10 sm:py-14 lg:pb-20" aria-labelledby="ansoeg-titel">
     <div class="container-page grid gap-8 lg:grid-cols-12 lg:gap-10">
       <!-- Fordele -->
-      <aside class="card self-start p-6 sm:p-8 lg:col-span-5" aria-labelledby="fordele-titel" data-reveal>
+      <aside class="self-start rounded-xl bg-mint p-6 ring-1 ring-brand-100 sm:p-8 lg:col-span-5" aria-labelledby="fordele-titel" data-reveal>
         <h2 id="fordele-titel" class="text-[1.6rem] leading-tight font-bold">Derfor skal du blive vikar hos os</h2>
         <ul class="mt-6 space-y-5">
           {
             benefits.map((b) => (
               <li class="flex gap-4">
-                <span class="icon-tile">
-                  <Icon name={b.icon} class="size-6" strokeWidth={1.6} />
+                <span class="inline-flex size-10 shrink-0 items-start justify-center pt-0.5 text-brand-700">
+                  <Icon name={b.icon} class="size-8" strokeWidth={1.5} />
                 </span>
                 <div>
                   <h3 class="font-bold">{b.title}</h3>
@@ -151,42 +133,6 @@ const phoneMessage = 'Indtast et gyldigt telefonnummer med mindst 8 cifre.';
             <p id="felt-samtykke-fejl" class="field-error" data-error hidden></p>
           </div>
         </Form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sådan bliver du vikar -->
-  <section id="saadan" class="section" aria-labelledby="saadan-titel">
-    <div class="container-page">
-      <div class="mx-auto max-w-2xl text-center" data-reveal>
-        <h2 id="saadan-titel" class="h2 rule rule-center">Sådan bliver du vikar</h2>
-        <p class="lead mt-5">Fra ansøgning til første vagt – vi guider dig hele vejen.</p>
-      </div>
-      <Steps steps={steps} class="mt-14" />
-    </div>
-  </section>
-
-  <!-- Fagområder -->
-  <section class="border-y border-line bg-white py-16 sm:py-20" aria-labelledby="omraader-titel">
-    <div class="container-page">
-      <div class="mx-auto max-w-2xl text-center" data-reveal>
-        <h2 id="omraader-titel" class="h2 rule rule-center">Her kan du arbejde</h2>
-        <p class="lead mt-5">Som vikar hos os kan du få vagter inden for alle vores fagområder – du vælger selv.</p>
-      </div>
-      <AreaTiles variant="line" class="mt-12" />
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section" aria-labelledby="faq-titel">
-    <div class="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-4" data-reveal>
-        <h2 id="faq-titel" class="h2 rule">Det spørger vikarer ofte om</h2>
-        <p class="prose-text mt-5">Kan du ikke finde svaret? Ring eller skriv – vi svarer gerne.</p>
-        <a href={withBase('/faq#vikarer')} class="text-link mt-4 inline-block">Se alle spørgsmål</a>
-      </div>
-      <div class="lg:col-span-8" data-reveal>
-        <FaqList items={faqs.vikarer} openFirst />
       </div>
     </div>
   </section>

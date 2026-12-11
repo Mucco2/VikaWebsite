@@ -28,18 +28,18 @@ const { variant = 'tiles', class: className } = Astro.props;
         <a
           href={withBase(`/fagomraader/${area.slug}`)}
           class:list={[
-            'group flex h-full flex-col items-center gap-3 rounded-xl text-center transition-colors',
+            'group flex h-full flex-col items-center gap-2 rounded-xl text-center transition-colors',
             variant === 'tiles'
-              ? 'bg-mint px-3 py-5 ring-1 ring-brand-100 hover:bg-brand-100 hover:ring-brand-200 sm:py-6'
+              ? 'bg-mint px-2 py-4 shadow-soft ring-1 ring-brand-100 hover:bg-brand-100 hover:ring-brand-200 sm:py-5'
               : 'px-2 py-3 hover:bg-mint',
           ]}
         >
           <Icon
             name={area.icon}
-            class="size-10 text-brand-700 transition-transform duration-300 group-hover:-translate-y-0.5"
+            class="size-14 text-brand-700 transition-transform duration-300 group-hover:-translate-y-0.5"
             strokeWidth={1.5}
           />
-          <span class="text-[0.95rem] leading-snug font-bold text-balance text-ink">{area.title}</span>
+          <span class="text-[1rem] leading-snug font-bold text-balance text-ink">{area.title}</span>
         </a>
       </li>
     ))

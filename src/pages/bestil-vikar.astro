@@ -2,11 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import Steps from '../components/Steps.astro';
 import Form from '../components/forms/Form.astro';
 import Field from '../components/forms/Field.astro';
-import ContactBand from '../components/ContactBand.astro';
-import { site, areaOptions, phoneHref, withBase } from '../config/site';
+import { areaOptions } from '../config/site';
 import type { IconName } from '../lib/icons';
 
 const benefits: { icon: IconName; title: string; text: string }[] = [
@@ -28,12 +26,6 @@ const benefits: { icon: IconName; title: string; text: string }[] = [
   },
 ];
 
-const steps: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'message', title: 'I kontakter os', text: 'Send formularen eller ring. Fortæl, hvem I mangler, hvornår og hvor længe.' },
-  { icon: 'search', title: 'Vi matcher', text: 'Vi finder en vikar med den rette faglighed og erfaring med jeres målgruppe.' },
-  { icon: 'checkCircle', title: 'Vikaren møder ind', text: 'I får besked om, hvem der kommer. Bagefter følger vi op på samarbejdet.' },
-];
-
 const phonePattern = '^\\+?[0-9\\s\\-]{8,16}$';
 const phoneMessage = 'Indtast et gyldigt telefonnummer med mindst 8 cifre.';
 ---
@@ -46,22 +38,22 @@ const phoneMessage = 'Indtast et gyldigt telefonnummer med mindst 8 cifre.';
 >
   <PageHero
     title="Til institutioner – Bestil en vikar"
+    lines={['Til institutioner –', 'Bestil en vikar']}
     text="Har I brug for en dygtig, engageret og fleksibel vikar? Vi står klar til at hjælpe – hurtigt, nemt og professionelt."
     image="bestil-vikar"
-    imageAlt="Smilende medarbejder i en uformel samtale med en kollega"
-    imagePosition="center 30%"
+    imageAlt="Smilende medarbejder i SSV-trøje i samtale med en kvinde"
   />
 
-  <section class="bg-mist py-12 sm:py-16" aria-labelledby="bestil-titel">
+  <section class="bg-white py-10 sm:py-14 lg:pb-20" aria-labelledby="bestil-titel">
     <div class="container-page grid gap-8 lg:grid-cols-12 lg:gap-10">
       <!-- Fordele -->
       <aside class="space-y-4 lg:col-span-4" aria-label="Derfor skal I bestille hos os">
         <ul class="space-y-4">
           {
             benefits.map((b) => (
-              <li class="flex gap-4 rounded-xl bg-white p-5 shadow-soft ring-1 ring-line" data-reveal>
-                <span class="icon-tile">
-                  <Icon name={b.icon} class="size-6" strokeWidth={1.6} />
+              <li class="flex gap-4 rounded-xl bg-mint p-5 ring-1 ring-brand-100" data-reveal>
+                <span class="inline-flex size-10 shrink-0 items-start justify-center pt-0.5 text-brand-700">
+                  <Icon name={b.icon} class="size-8" strokeWidth={1.5} />
                 </span>
                 <div>
                   <h2 class="font-bold">{b.title}</h2>
@@ -71,17 +63,6 @@ const phoneMessage = 'Indtast et gyldigt telefonnummer med mindst 8 cifre.';
             ))
           }
         </ul>
-        <div class="rounded-xl bg-pine-800 p-6 text-white" data-reveal>
-          <p class="flex items-center gap-2 font-bold">
-            <Icon name="clock" class="size-5 text-brand-300" />
-            Akut behov?
-          </p>
-          <p class="mt-1.5 leading-snug text-white/80">Vi har åbent døgnet rundt. Ved akutte vagter er det hurtigst at ringe.</p>
-          <a href={phoneHref} class="btn btn-light mt-4 w-full">
-            <Icon name="phone" class="size-4" />
-            Ring {site.phone}
-          </a>
-        </div>
       </aside>
 
       <!-- Formular -->
@@ -142,24 +123,4 @@ const phoneMessage = 'Indtast et gyldigt telefonnummer med mindst 8 cifre.';
       </div>
     </div>
   </section>
-
-  <!-- Sådan foregår det -->
-  <section class="section" aria-labelledby="saadan-titel">
-    <div class="container-page">
-      <div class="mx-auto max-w-2xl text-center" data-reveal>
-        <h2 id="saadan-titel" class="h2 rule rule-center">Sådan foregår det</h2>
-        <p class="lead mt-5">Fra henvendelse til vikar i tre enkle trin.</p>
-      </div>
-      <Steps steps={steps} class="mt-14" />
-      <p class="mt-12 text-center" data-reveal>
-        <a href={withBase('/saadan-arbejder-vi')} class="text-link">Læs mere om, hvordan vi arbejder</a>
-      </p>
-    </div>
-  </section>
-
-  <ContactBand
-    title="Har I spørgsmål?"
-    text="Vil I høre mere om priser, faste aftaler eller et samarbejde? Ring eller skriv – så tager vi en uforpligtende snak."
-    class="pb-16 sm:pb-24"
-  />
 </BaseLayout>

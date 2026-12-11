@@ -19,36 +19,36 @@ Skærmbilleder af den færdige side. Klik på et billede for at se det i fuld st
     <td valign="top"><a href="docs/skaermbilleder/forside-fagomraader-og-hvem-er-vi.webp"><img src="docs/skaermbilleder/forside-fagomraader-og-hvem-er-vi.webp" alt="Forsiden: de 7 fagområder som ikoner, den grønne værdibjælke og afsnittet Hvem er vi?"></a></td>
   </tr>
   <tr>
-    <th>Forside – vores fagområder</th>
-    <th>Forside – bunden og footeren</th>
-  </tr>
-  <tr>
-    <td valign="top"><a href="docs/skaermbilleder/forside-fagomraader.webp"><img src="docs/skaermbilleder/forside-fagomraader.webp" alt="Forsiden: kort med billede for hvert af de 7 fagområder"></a></td>
-    <td valign="top"><a href="docs/skaermbilleder/forside-bund-og-footer.webp"><img src="docs/skaermbilleder/forside-bund-og-footer.webp" alt="Forsiden: Kom i gang, Kontakt os i dag og footeren"></a></td>
-  </tr>
-  <tr>
+    <th>Forside – vores fagområder, Kontakt os i dag og footeren</th>
     <th>Til institutioner – Bestil en vikar</th>
-    <th>Bliv vikar</th>
   </tr>
   <tr>
+    <td valign="top"><a href="docs/skaermbilleder/forside-bund-og-footer.webp"><img src="docs/skaermbilleder/forside-bund-og-footer.webp" alt="Forsiden: de 7 fagområder som ikonrække, Kontakt os i dag og footeren"></a></td>
     <td valign="top"><a href="docs/skaermbilleder/bestil-vikar.webp"><img src="docs/skaermbilleder/bestil-vikar.webp" alt="Siden Bestil en vikar med fordele og bestillingsformular"></a></td>
+  </tr>
+  <tr>
+    <th>Bliv vikar</th>
+    <th>Kontakt</th>
+  </tr>
+  <tr>
     <td valign="top"><a href="docs/skaermbilleder/bliv-vikar.webp"><img src="docs/skaermbilleder/bliv-vikar.webp" alt="Siden Bliv vikar med fordele og ansøgningsformular"></a></td>
+    <td valign="top"><a href="docs/skaermbilleder/kontakt.webp"><img src="docs/skaermbilleder/kontakt.webp" alt="Kontaktsiden med telefonnumre, e-mail og kontaktformular"></a></td>
   </tr>
   <tr>
     <th>Om os</th>
     <th>Om os – tilgang og værdier</th>
   </tr>
   <tr>
-    <td valign="top"><a href="docs/skaermbilleder/om-os.webp"><img src="docs/skaermbilleder/om-os.webp" alt="Siden Om os med afsnittet Hvem er vi?"></a></td>
+    <td valign="top"><a href="docs/skaermbilleder/om-os.webp"><img src="docs/skaermbilleder/om-os.webp" alt="Siden Om os med faneblade og afsnittet Hvem er vi?"></a></td>
     <td valign="top"><a href="docs/skaermbilleder/om-os-tilgang-og-vaerdier.webp"><img src="docs/skaermbilleder/om-os-tilgang-og-vaerdier.webp" alt="Om os: Vores tilgang og Vores værdier"></a></td>
   </tr>
   <tr>
     <th>Fagområde (her: Handicap- og specialområdet)</th>
-    <th>Kontakt</th>
+    <th></th>
   </tr>
   <tr>
     <td valign="top"><a href="docs/skaermbilleder/fagomraade-handicap.webp"><img src="docs/skaermbilleder/fagomraade-handicap.webp" alt="Fagområdesiden Handicap- og specialområdet med menu over alle fagområder og relevant lovgivning"></a></td>
-    <td valign="top"><a href="docs/skaermbilleder/kontakt.webp"><img src="docs/skaermbilleder/kontakt.webp" alt="Kontaktsiden med telefonnumre, e-mail og kontaktformular"></a></td>
+    <td></td>
   </tr>
 </table>
 
@@ -62,11 +62,10 @@ Skærmbilleder af den færdige side. Klik på et billede for at se det i fuld st
 
 ### Designskitser
 
-Siden er bygget efter kundens skitser, som ligger i mappen `design/`. Her afviger siden fra skitserne:
+Siden er bygget efter kundens skitser, som ligger i mappen `design/`: samme sider, afsnit, tekster, farver, ikoner og billeder. Fotoene er klippet ud af skitserne og forstørret (se *Billeder*). Her afviger siden fra skitserne:
 
-- Telefonnumre og e-mail er taget fra kontaktsiden (40 25 85 39 / 22 52 12 66, kontakt@ssv.dk). Forsiden i skitsen viste andre numre.
+- Telefonnumre og e-mail er taget fra kontaktsiden (40 25 85 39 / 22 52 12 66, kontakt@ssv.dk). Forsiden i skitsen viste andre numre (+45 70 60 50 40, kontakt@socialspecialistervikar.dk).
 - Lovhenvisningerne er opdateret, fordi nogle i skitserne var forældede: børneområdet følger nu Barnets lov (fra 2024), og ældreområdet følger Ældreloven (fra 1. juli 2025). Kunden bør gennemgå dem.
-- Fotoene er gratis billeder fra Pexels i stedet for skitsernes billeder (se *Billeder*).
 - Logoet er gentegnet som SVG ud fra skitsen (se *Logo*).
 
 ## Kør projektet lokalt
@@ -108,7 +107,7 @@ npm run og         # lav delingsbilledet public/og-image.png på ny (fx efter æ
 | Adresse og CVR (vises automatisk, når de er udfyldt) | `site.address`, `site.cvr` |
 | Facebook, LinkedIn, Instagram (vises i footeren, når de er udfyldt) | `site.social` |
 | Domæne (bruges til sitemap og delingslinks) | `site.url` |
-| De 7 fagområder – tekster, opgaver, arbejdssteder, lovgivning og billede | `areas` (hvert område får automatisk sin egen side) |
+| De 7 fagområder – tekster, lovgivning og billede | `areas` (hvert område får automatisk sin egen side) |
 | Faglig baggrund i "Bliv vikar"-formularen | `educations` |
 | Spørgsmål og svar | `faqs` |
 | Menu | `nav` |
@@ -135,7 +134,8 @@ Alle billeder ligger i `src/assets/images/`. Astro laver automatisk små, hurtig
 
 - **Udskift et billede:** læg en ny fil med **samme navn** i mappen (fx `fag-aeldre.jpg`). Liggende format, gerne mindst 2000 px bredt.
 - **Husk alt-teksten:** beskrivelsen af billedet står ved siden af billednavnet (`imageAlt` i `site.ts` eller `imageAlt`/`alt` i sidefilen).
-- Billederne er gratis fotos fra Pexels – se `src/assets/images/CREDITS.md`. Brug gerne jeres egne billeder (fx af medarbejdere i SSV-jakker), når I har dem – husk samtykke fra dem, der er med på billedet.
+- Billederne på forsiden, Bestil en vikar, Bliv vikar, Om os, Kontakt og fagområderne er klippet ud af designskitserne. Skitserne er kun 470 px brede, så billederne er forstørret 4× med Real-ESRGAN. **Har I de originale billedfiler, så læg dem ind med samme navn – så bliver de skarpere.**
+- De øvrige billeder (artikler og *Sådan arbejder vi*) er gratis fotos fra Pexels. Se `src/assets/images/CREDITS.md`. Husk samtykke fra dem, der er med på billedet, når I bruger jeres egne.
 
 ### Artikler (Viden)
 
@@ -170,6 +170,7 @@ Vælg udbyder i `forms.provider` i `src/config/site.ts`:
 - [ ] **Domæne** i `site.url` (står nu til `https://www.ssv.dk` ud fra e-mailadressen)
 - [ ] Bekræft telefonnumre og e-mail i `site` (forsiden i designskitsen viste andre numre end kontaktsiden – kontaktsidens er brugt)
 - [ ] Læg den originale logofil ind, hvis I har den (se *Logo*)
+- [ ] Læg de originale billedfiler fra designskitserne ind, hvis I har dem (se *Billeder*) – de nuværende er forstørret fra skitserne
 - [ ] Få privatlivspolitikken gennemgået, og tilpas opbevaringsperioder og leverandører
 - [ ] Gennemgå lovhenvisningerne under hvert fagområde (`areas` i `site.ts`)
 - [ ] Slå e-mailnotifikationer til for formularerne (Netlify → Forms)

@@ -49,6 +49,12 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
+  /* Som i designskitserne: større tekst, ikoner og knapper på store skærme (alt i rem skalerer med) */
+  @media (min-width: 80rem) {
+    html {
+      font-size: 112.5%;
+    }
+  }
   body {
     @apply bg-canvas font-sans text-[1.0625rem] text-ink antialiased;
     text-rendering: optimizeLegibility;
@@ -78,7 +84,7 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8;
   }
   .section {
     @apply py-16 sm:py-24;
@@ -112,6 +118,9 @@
 
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[1rem] leading-tight font-semibold transition-colors duration-200;
+  }
+  .btn-lg {
+    @apply px-6 py-3.5 text-[1.1rem];
   }
   .btn-primary {
     @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700;
@@ -218,16 +227,24 @@
 
 /*
  * Topbilleder med den grønne bue (som i designet).
- * Billedet går helt ud til højre kant, og venstre kant er buet.
- * Den lyse ring er afstanden, den grønne er buen.
+ * Billedet går helt ud til højre kant, og venstre kant følger buen fra designskitserne.
+ * Buens form er defineret i PageHero.astro (clipPath #hero-clip-default / #hero-clip-large).
  */
 @media (min-width: 1024px) {
-  .hero-arc {
-    border-top-left-radius: 30% 50%;
-    border-bottom-left-radius: 30% 50%;
-    box-shadow:
-      0 0 0 7px #ffffff,
-      0 0 0 19px var(--color-brand-300);
+  .hero-clip-default {
+    clip-path: url(#hero-clip-default);
+  }
+  .hero-clip-large {
+    clip-path: url(#hero-clip-large);
+  }
+  /* Teksten må ikke løbe ind under billedet (billedet fylder 50 % / 57 % af skærmen fra højre) */
+  .hero-text {
+    max-width: calc(50vw - max(2rem, (100vw - 88rem) / 2 + 2rem) - 2.5rem);
+  }
+}
+@media (min-width: 1280px) {
+  .hero-text {
+    max-width: calc(43vw - max(2rem, (100vw - 88rem) / 2 + 2rem) - 2.5rem);
   }
 }
 

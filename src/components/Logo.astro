@@ -1,6 +1,6 @@
 ---
 /**
- * Firmaets logo (public/logo.svg – hvid udgave: public/logo-hvid.svg).
+ * Firmaets logo (public/logo.svg – hvid udgave: public/logo-hvid.svg – med undertitel: public/logo-tagline.svg).
  * Udskift logoet ved at lægge en ny fil med samme navn i public/.
  */
 import { site, withBase } from '../config/site';
@@ -11,16 +11,19 @@ interface Props {
   inverted?: boolean;
   /** Indlæs med det samme (øverst på siden) */
   priority?: boolean;
+  /** Med undertitlen "Vikarer til social- og sundhedsområdet" (som i headeren i designet) */
+  tagline?: boolean;
 }
 
-const { class: className = 'h-12 w-auto', inverted = false, priority = false } = Astro.props;
+const { class: className = 'h-12 w-auto', inverted = false, priority = false, tagline = false } = Astro.props;
+const file = inverted ? '/logo-hvid.svg' : tagline ? '/logo-tagline.svg' : '/logo.svg';
 ---
 
 <img
-  src={withBase(inverted ? '/logo-hvid.svg' : '/logo.svg')}
+  src={withBase(file)}
   alt={site.name}
   width="448"
-  height="100"
+  height={tagline && !inverted ? 104 : 100}
   class={className}
   loading={priority ? 'eager' : 'lazy'}
   decoding="async"

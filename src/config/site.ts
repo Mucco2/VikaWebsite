@@ -99,10 +99,6 @@ export interface Area {
   /** Første afsnit på fagområdets side */
   lead: string;
   body: string[];
-  /** Typiske opgaver for vikaren */
-  tasks: string[];
-  /** Typiske arbejdssteder */
-  workplaces: string[];
   /** Relevant lovgivning */
   laws: Law[];
   /** Billede i src/assets/images/ (uden filendelse) */
@@ -128,20 +124,13 @@ export const areas: Area[] = [
       'Vi leverer engagerede og kvalificerede vikarer til dagtilbud, der skaber trygge, udviklende og inkluderende rammer for børn i hverdagen.',
       'Vores medarbejdere har erfaring med pædagogisk arbejde, relationsdannelse og understøttelse af børns trivsel, læring og udvikling – uanset støttebehov.',
     ],
-    tasks: [
-      'Pædagogisk arbejde på stuen, i legen og ved aktiviteter',
-      'Omsorg ved måltider, puslerum og hvil',
-      'Støtte til børn med særlige behov',
-      'Forældrekontakt ved aflevering og afhentning',
-    ],
-    workplaces: ['Vuggestuer', 'Børnehaver', 'Integrerede institutioner', 'Specialbørnehaver', 'SFO og fritidstilbud'],
     laws: [
       { ref: 'Dagtilbudsloven § 7', text: 'dagtilbuddets formål' },
       { ref: 'Dagtilbudsloven § 8', text: 'den pædagogiske læreplan' },
       { ref: 'Dagtilbudsloven § 19', text: 'daginstitutioner' },
     ],
     image: 'fag-dagtilbud',
-    imageAlt: 'Pædagog, der viser en billedbog for en gruppe nysgerrige børn på et tæppe',
+    imageAlt: 'Pædagog, der griner sammen med tre små børn',
   },
   {
     slug: 'boern-og-unge',
@@ -155,26 +144,13 @@ export const areas: Area[] = [
       'Vi tilbyder fagligt kvalificerede vikarer, der støtter trivsel, udvikling og deltagelse i hverdagen og i fællesskabet.',
       'Vores medarbejdere har erfaring med pædagogisk arbejde, relationsdannelse, konflikthåndtering og støtte til den enkelte unges forløb – altid med fokus på ressourcer, mestring og positive udviklingsmuligheder.',
     ],
-    tasks: [
-      'Socialpædagogisk arbejde på døgn- og opholdssteder',
-      'Kontaktpersonforløb og støtte til den enkelte unge',
-      'Konfliktnedtrapning og struktur i hverdagen',
-      'Støtte til skolegang, fritid og fællesskaber',
-    ],
-    workplaces: [
-      'Døgninstitutioner',
-      'Opholdssteder',
-      'Bo- og udslusningstilbud',
-      'Specialskoler og dagbehandling',
-      'Aflastningstilbud',
-    ],
     laws: [
       { ref: 'Barnets lov § 32', text: 'støttende indsatser for børn, unge og familier' },
       { ref: 'Barnets lov §§ 46-47', text: 'anbringelse uden for hjemmet' },
       { ref: 'Barnets lov §§ 113-114', text: 'ungestøtte til unge mellem 18 og 22 år' },
     ],
     image: 'fag-boern-unge',
-    imageAlt: 'Tre unge piger, der griner sammen i en grøn park',
+    imageAlt: 'Tre unge, der griner sammen udenfor i en park',
   },
   {
     slug: 'overvaaget-og-stoettet-samvaer',
@@ -186,19 +162,6 @@ export const areas: Area[] = [
     lead: 'Faglig støtte ved samvær mellem børn og forældre, hvor der er behov for observation, rammesætning og dokumentation.',
     body: [
       'Vi skaber trygge og respektfulde rammer for samværet, med barnets trivsel, relationer og bedste interesse i fokus.',
-      'Vores medarbejdere er vant til at guide og støtte forældre under samværet, observere samspillet og udarbejde faglige referater til sagsbehandleren.',
-    ],
-    tasks: [
-      'Støttet samvær med vejledning til forældrene',
-      'Overvåget samvær efter afgørelse',
-      'Observation af samspillet mellem barn og forældre',
-      'Faglige referater og dokumentation',
-    ],
-    workplaces: [
-      'Kommunale familieafdelinger',
-      'Familiehuse og samværslokaler',
-      'Opholdssteder og plejefamilier',
-      'Neutrale mødesteder',
     ],
     laws: [
       { ref: 'Barnets lov § 104', text: 'samvær og kontakt under anbringelse, herunder støttet samvær' },
@@ -206,7 +169,7 @@ export const areas: Area[] = [
       { ref: 'Forældreansvarsloven', text: 'samvær fastsat af Familieretshuset' },
     ],
     image: 'fag-samvaer',
-    imageAlt: 'Smilende familie med far, mor og søn, der sidder tæt sammen i en sofa',
+    imageAlt: 'Pige, der smiler, mens hun sidder ved et bord sammen med to voksne',
   },
   {
     slug: 'voksenomraadet',
@@ -220,13 +183,6 @@ export const areas: Area[] = [
       'Vi matcher kvalificerede vikarer med relevante kompetencer til støtte i hverdagen, mestring, selvstændighed og livskvalitet.',
       'Vores indsats tilpasses den enkeltes behov og mål – med fokus på tryghed, respekt og recovery.',
     ],
-    tasks: [
-      'Socialpædagogisk støtte i bo- og dagtilbud',
-      'Bostøtte i eget hjem',
-      'Støtte til struktur, økonomi og daglige gøremål',
-      'Rehabiliterende og recovery-orienteret arbejde',
-    ],
-    workplaces: ['Botilbud og bofællesskaber', 'Socialpsykiatriske tilbud', 'Bostøtteteams', 'Væresteder og dagtilbud'],
     laws: [
       { ref: 'Serviceloven § 85', text: 'socialpædagogisk bistand' },
       { ref: 'Serviceloven § 96', text: 'borgerstyret personlig assistance (BPA)' },
@@ -234,7 +190,7 @@ export const areas: Area[] = [
       { ref: 'Serviceloven § 108', text: 'længerevarende botilbud' },
     ],
     image: 'fag-voksen',
-    imageAlt: 'Medarbejder og beboer, der spiser morgenmad sammen i hjemlige omgivelser',
+    imageAlt: 'Smilende mand med briller i samtale med en medarbejder udenfor',
   },
   {
     slug: 'handicap-og-specialomraadet',
@@ -246,20 +202,6 @@ export const areas: Area[] = [
     lead: 'Indsatser for børn, unge og voksne med fysiske, psykiske, kognitive eller udviklingsmæssige handicap.',
     body: [
       'Vi leverer specialiserede vikarer, der skaber struktur, tryghed, trivsel, inklusion og udvikling – med respekt for den enkeltes behov, ressourcer og potentialer.',
-      'Vores vikarer har erfaring med bl.a. autisme, udviklingshæmning, erhvervet hjerneskade og multiple funktionsnedsættelser og kender anerkendte tilgange som KRAP, Low Arousal og neuropædagogik.',
-    ],
-    tasks: [
-      'Personlig og praktisk hjælp i hverdagen',
-      'Pædagogisk støtte, struktur og forudsigelighed',
-      'Ledsagelse til aktiviteter og fritid',
-      'Støtte i beskyttet beskæftigelse og aktivitetstilbud',
-    ],
-    workplaces: [
-      'Bo- og døgntilbud',
-      'Specialskoler og specialbørnehaver',
-      'Aktivitets- og samværstilbud',
-      'Beskyttede værksteder',
-      'Aflastningstilbud',
     ],
     laws: [
       { ref: 'Serviceloven § 83', text: 'personlig og praktisk hjælp' },
@@ -269,7 +211,7 @@ export const areas: Area[] = [
       { ref: 'Serviceloven §§ 103 og 104', text: 'beskyttet beskæftigelse og aktivitets- og samværstilbud' },
     ],
     image: 'fag-handicap',
-    imageAlt: 'Ung mand i kørestol, der griner sammen med en ung kvinde på en bænk i en park',
+    imageAlt: 'Ung mand i kørestol, der griner sammen med en medarbejder i SSV-trøje',
   },
   {
     slug: 'aeldreomraadet-og-hjemmeplejen',
@@ -281,15 +223,7 @@ export const areas: Area[] = [
     lead: 'Indsatser for ældre borgere med behov for pleje, omsorg, praktisk hjælp og social støtte i hverdagen.',
     body: [
       'Vi tilbyder erfarne og omsorgsfulde vikarer, der understøtter livskvalitet, selvbestemmelse, tryghed og værdighed – både i hjemmeplejen, på plejecentre og i andre ældretilbud.',
-      'Vores vikarer tager udgangspunkt i den enkeltes ønsker og ressourcer og bidrager til en hverdag med nærvær, aktivitet og omsorg.',
     ],
-    tasks: [
-      'Personlig pleje og praktisk hjælp',
-      'Omsorg, nærvær og socialt samvær',
-      'Rehabilitering og hverdagstræning',
-      'Støtte til borgere med demens',
-    ],
-    workplaces: ['Hjemmeplejen', 'Plejecentre og plejeboliger', 'Midlertidige pladser og aflastning', 'Aktivitets- og dagcentre'],
     laws: [
       { ref: 'Ældreloven', text: 'helhedspleje med personlig pleje, praktisk hjælp og genoptræning' },
       { ref: 'Sundhedsloven § 138', text: 'hjemmesygepleje' },
@@ -297,7 +231,7 @@ export const areas: Area[] = [
       { ref: 'Serviceloven § 107', text: 'midlertidigt ophold, fx aflastning' },
     ],
     image: 'fag-aeldre',
-    imageAlt: 'Ældre kvinde, der griner hjerteligt sammen med en medarbejder',
+    imageAlt: 'Ældre kvinde, der griner sammen med en medarbejder i SSV-trøje',
   },
   {
     slug: 'sociale-og-paedagogiske-indsatser',
@@ -308,20 +242,7 @@ export const areas: Area[] = [
       'Vikarer til bostøtte, misbrugsindsatser, udsatte borgere og kriminalitetsforebyggende arbejde – fleksible og målrettede sociale og pædagogiske indsatser.',
     lead: 'Fleksible og målrettede indsatser, der støtter borgere i at håndtere sociale udfordringer, skabe stabilitet og udvikle kompetencer i hverdagen.',
     body: [
-      'Vi tilbyder kvalificerede vikarer til bl.a. bostøtte, misbrugsindsatser, udsatte borgere, kriminalitetsforebyggende arbejde og andre socialpædagogiske opgaver.',
-      'Vores medarbejdere møder borgerne med respekt og tålmodighed og arbejder målrettet med relationer, motivation og små, konkrete skridt mod forandring.',
-    ],
-    tasks: [
-      'Bostøtte og socialpædagogisk støtte',
-      'Støtte- og kontaktpersonforløb',
-      'Indsatser for borgere med misbrug',
-      'Opsøgende og kriminalitetsforebyggende arbejde',
-    ],
-    workplaces: [
-      'Forsorgshjem og herberger',
-      'Misbrugscentre og behandlingstilbud',
-      'Væresteder og aktivitetstilbud',
-      'Kommunale udsatteteams',
+      'Vi tilbyder kvalificerede vikarer til bl.a. § 85-støtte, bostøtte, misbrugsindsatser, udsatte borgere, kriminalitetsforebyggende arbejde og andre socialpædagogiske opgaver.',
     ],
     laws: [
       { ref: 'Serviceloven § 82 b', text: 'tidsbegrænset individuel støtte' },
@@ -331,7 +252,7 @@ export const areas: Area[] = [
       { ref: 'Serviceloven § 104', text: 'aktivitets- og samværstilbud' },
     ],
     image: 'fag-sociale-indsatser',
-    imageAlt: 'To unge, der sidder side om side på græsset, mens den ene har armen om den anden',
+    imageAlt: 'Medarbejder i SSV-jakke i en god snak med en ung mand med hue',
   },
 ];
 

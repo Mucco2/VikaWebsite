@@ -1,6 +1,6 @@
 ---
 /**
- * Toppen af en side: overskrift og tekst til venstre – billede med grøn bue til højre (som i designet).
+ * Toppen af en side: overskrift og tekst til venstre – billede med grøn bue til højre (som i designskitserne).
  * - image="navn" viser et billede fra src/assets/images/.
  * - imagePosition styrer udsnittet, fx 'center 30%' (vandret lodret).
  * - Indhold mellem tags (fx knapper) vises under teksten.
@@ -11,14 +11,18 @@ import { site, withBase } from '../config/site';
 interface Props {
   eyebrow?: string;
   title: string;
+  /** Overskriften delt i linjer på store skærme (som i designet), fx ['Bliv vikar hos', 'Social Specialister VIKAR'] */
+  lines?: string[];
   text?: string;
   /** Brødkrummer, fx [{ label: 'Vores fagområder', href: '/fagomraader' }]. Den aktuelle side tilføjes automatisk. */
   crumbs?: { label: string; href: string }[];
   image?: string;
   imageAlt?: string;
   imagePosition?: string;
-  /** Stor udgave (forsiden) */
-  size?: 'default' | 'large';
+  /** Stor udgave (forsiden) – kompakt udgave (fagområderne) */
+  size?: 'default' | 'large' | 'compact';
+  /** Kort grøn streg under teksten i stedet for stregen til venstre (Om os) */
+  underline?: boolean;
   /** Grøn streg til venstre for teksten */
   bar?: boolean;
   /** Overskriftens tag – brug 'p', hvis sidens h1 står længere nede (fx på fagområderne) */
@@ -28,6 +32,7 @@ interface Props {
 const {
   eyebrow,
   title,
+  lines,
   text,
   crumbs,
   image,
@@ -35,9 +40,13 @@ const {
   imagePosition = 'center',
   size = 'default',
   bar = true,
+  underline = false,
   as: Heading = 'h1',
 } = Astro.props;
 const large = size === 'large';
+// Buen i venstre side af topbilledet – målt på designskitserne (forsiden har en rundere bue end undersiderne)
+const edge = large ? 'M0.088,0 Q-0.095,0.5 0.118,1' : 'M0.002,0 Q0.045,0.5 0.256,1';
+const clipId = large ? 'hero-clip-large' : 'hero-clip-default';
 
 const breadcrumbLd = crumbs && {
   '@context': 'https://schema.org',
@@ -58,18 +67,18 @@ const breadcrumbLd = crumbs && {
 <section
   class="relative overflow-hidden border-b border-line/70 bg-[linear-gradient(90deg,#edf4ea_0%,#f6f9f4_38%,#ffffff_60%)]"
 >
-  <div class:list={['container-page relative z-10', image && 'lg:grid lg:grid-cols-2']}>
+  <div class="container-page relative z-10">
     <div
       class:list={[
-        'flex flex-col justify-center py-12 sm:py-16',
-        large ? 'lg:min-h-[34rem] lg:py-20' : 'lg:min-h-[23rem] lg:py-14',
-        image ? 'lg:pr-14' : 'max-w-3xl',
+        'flex flex-col justify-center py-10 sm:py-14',
+        large ? 'lg:min-h-[27rem] lg:py-12' : size === 'compact' ? 'lg:min-h-[13rem] lg:py-8' : 'lg:min-h-[16rem] lg:py-8',
+        image ? 'hero-text' : 'max-w-3xl',
       ]}
       data-reveal
     >
       {
         crumbs && (
-          <nav aria-label="Brødkrummer" class="mb-6">
+          <nav aria-label="Brødkrummer" class="mb-5">
             <ol class="flex flex-wrap items-center gap-2 text-sm text-muted">
               <li>
                 <a href={withBase('/')} class="transition-colors hover:text-brand-700">
@@ -95,38 +104,72 @@ const breadcrumbLd = crumbs && {
         )
       }
       {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
-      <Heading class:list={['h1', large && 'sm:text-[3.6rem] xl:text-[3.9rem]']}>{title}</Heading>
+      <Heading
+        class:list={[
+          'h1 font-extrabold lg:text-wrap',
+          large ? 'lg:text-[3.1rem] xl:text-[3.3rem]' : 'lg:text-[2.7rem] xl:text-[3.05rem]',
+        ]}
+      >
+        {lines ? lines.map((line, i) => <span class="lg:block">{line}{i < lines.length - 1 && ' '}</span>) : title}
+      </Heading>
       {
         text && (
           <p
             class:list={[
-              'mt-5 max-w-xl text-lg leading-relaxed text-pretty text-muted sm:text-[1.2rem]',
-              bar && 'border-l-[3px] border-brand-500 pl-4',
+              'mt-4 max-w-xl text-lg leading-relaxed text-pretty text-muted sm:text-[1.15rem]',
+              bar && !underline && 'border-l-[3px] border-brand-500 pl-4',
             ]}
           >
             {text}
           </p>
         )
       }
+      {underline && <span class="mt-5 block h-[3px] w-16 rounded-full bg-brand-500" aria-hidden="true" />}
       <slot />
     </div>
   </div>
 
   {
     image && (
-      <div class="hero-arc relative mx-5 mb-10 aspect-[16/10] overflow-hidden rounded-2xl shadow-soft sm:mx-8 lg:absolute lg:-inset-y-[10%] lg:right-0 lg:mx-0 lg:mb-0 lg:aspect-auto lg:w-[48%] lg:rounded-none lg:shadow-none">
-        <Img
-          name={image}
-          alt={imageAlt}
-          priority
-          class="absolute inset-0 size-full object-cover"
-          style={`object-position: ${imagePosition}`}
-          sizes="(min-width: 1024px) 48vw, 100vw"
-          widths={[640, 960, 1280, 1600, 2000]}
-        />
+      <div class="relative mx-5 mb-10 aspect-[16/10] overflow-hidden rounded-2xl shadow-soft sm:mx-8 lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:mb-0 lg:aspect-auto lg:w-1/2 lg:overflow-visible lg:rounded-none lg:shadow-none xl:w-[57%]">
+        <!-- Buens form (x = andel af billedets bredde, y = 0 øverst til 1 nederst) -->
+        <svg class="absolute size-0" aria-hidden="true">
+          <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+            <path d={`${edge} L1,1 L1,0 Z`} />
+          </clipPath>
+        </svg>
+        <!-- Grøn bue bag billedet -->
+        <svg
+          class="absolute inset-0 hidden size-full overflow-visible lg:block"
+          viewBox="0 0 1 1"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d={edge} fill="none" stroke="var(--color-brand-300)" stroke-width="40" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class:list={['absolute inset-0', clipId]}>
+          <Img
+            name={image}
+            alt={imageAlt}
+            priority
+            class="absolute inset-0 size-full object-cover"
+            style={`object-position: ${imagePosition}`}
+            sizes="(min-width: 1280px) 57vw, (min-width: 1024px) 50vw, 100vw"
+            widths={[640, 960, 1280, 1600, 1800]}
+          />
+        </div>
+        <!-- Hvid afstand mellem bue og billede -->
+        <svg
+          class="pointer-events-none absolute inset-0 hidden size-full overflow-visible lg:block"
+          viewBox="0 0 1 1"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d={edge} fill="none" stroke="#ffffff" stroke-width="12" vector-effect="non-scaling-stroke" />
+        </svg>
         {large && (
           <svg
-            class="absolute right-0 bottom-[9%] hidden h-16 w-3/5 text-brand-300 lg:block"
+            class="absolute right-0 bottom-0 hidden h-14 w-3/5 text-brand-300 lg:block"
             viewBox="0 0 400 64"
             preserveAspectRatio="none"
             aria-hidden="true"

@@ -2,15 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import FaqList from '../components/FaqList.astro';
 import Form from '../components/forms/Form.astro';
 import Field from '../components/forms/Field.astro';
-import { site, faqs, telHref, emailHref, withBase } from '../config/site';
+import { site, telHref, emailHref } from '../config/site';
 
 const topics = ['Bestilling af vikar', 'Samarbejde eller fast aftale', 'Job som vikar', 'Andet'];
 const phonePattern = '^\\+?[0-9\\s\\-]{8,16}$';
 const phoneMessage = 'Indtast et gyldigt telefonnummer med mindst 8 cifre.';
-const cardClass = 'flex gap-5 rounded-xl bg-white p-6 shadow-soft ring-1 ring-line';
+const cardClass = 'flex gap-4 rounded-xl bg-mint p-6 ring-1 ring-brand-100';
+const iconClass = 'inline-flex size-10 shrink-0 items-start justify-center pt-1 text-brand-700';
 ---
 
 <BaseLayout
@@ -22,16 +22,15 @@ const cardClass = 'flex gap-5 rounded-xl bg-white p-6 shadow-soft ring-1 ring-li
     title="Kontakt os"
     text="Har du spørgsmål, brug for en vikar, eller vil du høre mere om vores løsninger? Vi er altid klar til at hjælpe dig – hurtigt, professionelt og personligt."
     image="kontakt"
-    imageAlt="Smilende medarbejder, der taler i telefon og tager noter ved et skrivebord"
-    imagePosition="center 35%"
+    imageAlt="Hænder, der holder en mobiltelefon med ikoner for opkald, mail og beskeder"
   />
 
-  <section class="bg-mist py-12 sm:py-16" aria-label="Kontaktoplysninger og formular">
+  <section class="bg-white py-10 sm:py-14 lg:pb-20" aria-label="Kontaktoplysninger og formular">
     <div class="container-page grid gap-8 lg:grid-cols-12 lg:gap-10">
       <ul class="space-y-4 lg:col-span-5 xl:col-span-4">
         <li class={cardClass} data-reveal>
-          <span class="icon-tile">
-            <Icon name="phone" class="size-6" strokeWidth={1.6} />
+          <span class={iconClass}>
+            <Icon name="phone" class="size-8" strokeWidth={1.5} />
           </span>
           <div>
             <h2 class="text-lg font-bold">Ring til os</h2>
@@ -52,8 +51,8 @@ const cardClass = 'flex gap-5 rounded-xl bg-white p-6 shadow-soft ring-1 ring-li
           </div>
         </li>
         <li class={cardClass} data-reveal>
-          <span class="icon-tile">
-            <Icon name="mail" class="size-6" strokeWidth={1.6} />
+          <span class={iconClass}>
+            <Icon name="mail" class="size-8" strokeWidth={1.5} />
           </span>
           <div class="min-w-0">
             <h2 class="text-lg font-bold">Skriv til os</h2>
@@ -64,12 +63,12 @@ const cardClass = 'flex gap-5 rounded-xl bg-white p-6 shadow-soft ring-1 ring-li
           </div>
         </li>
         <li class={cardClass} data-reveal>
-          <span class="icon-tile">
-            <Icon name="clock" class="size-6" strokeWidth={1.6} />
+          <span class={iconClass}>
+            <Icon name="clock" class="size-8" strokeWidth={1.5} />
           </span>
           <div>
             <h2 class="text-lg font-bold">Vi er tilgængelige</h2>
-            <p class="mt-1.5 inline-block rounded-lg bg-brand-100 px-3 py-1 text-[1.4rem] leading-tight font-bold text-ink">
+            <p class="mt-1.5 inline-block rounded-lg bg-brand-200/70 px-3 py-1 text-[1.4rem] leading-tight font-bold text-ink">
               {site.availability}
             </p>
             <p class="mt-2 leading-snug text-muted">{site.availabilityText}</p>
@@ -78,8 +77,8 @@ const cardClass = 'flex gap-5 rounded-xl bg-white p-6 shadow-soft ring-1 ring-li
         {
           (site.address || site.cvr) && (
             <li class={cardClass} data-reveal>
-              <span class="icon-tile">
-                <Icon name="building" class="size-6" strokeWidth={1.6} />
+              <span class={iconClass}>
+                <Icon name="building" class="size-8" strokeWidth={1.5} />
               </span>
               <div>
                 <h2 class="text-lg font-bold">Virksomhed</h2>
@@ -131,18 +130,6 @@ const cardClass = 'flex gap-5 rounded-xl bg-white p-6 shadow-soft ring-1 ring-li
             icon="pencil"
           />
         </Form>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="faq-titel">
-    <div class="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-4" data-reveal>
-        <h2 id="faq-titel" class="h2 rule">Måske finder du svaret her</h2>
-        <a href={withBase('/faq')} class="text-link mt-6 inline-block">Se alle spørgsmål og svar</a>
-      </div>
-      <div class="lg:col-span-8" data-reveal>
-        <FaqList items={[faqs.institutioner[0], faqs.institutioner[2], faqs.vikarer[0], faqs.vikarer[1]]} />
       </div>
     </div>
   </section>

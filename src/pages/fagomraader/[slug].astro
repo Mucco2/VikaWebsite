@@ -4,9 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import Img from '../../components/Img.astro';
-import Checklist from '../../components/Checklist.astro';
-import ContactBand from '../../components/ContactBand.astro';
-import { site, areas, phoneHref, withBase, type Area } from '../../config/site';
+import { site, areas, withBase, type Area } from '../../config/site';
 
 export const getStaticPaths = (() =>
   areas.map((area, index) => ({ params: { slug: area.slug }, props: { area, index } }))) satisfies GetStaticPaths;
@@ -18,8 +16,6 @@ interface Props {
 
 const { area, index } = Astro.props;
 const number = index + 1;
-const prev = areas[index - 1];
-const next = areas[index + 1];
 
 const pageUrl = new URL(withBase(`/fagomraader/${area.slug}`), Astro.site ?? site.url).href;
 const schema = {
@@ -54,18 +50,19 @@ const schema = {
 <BaseLayout title={area.title} description={area.metaDescription} image={area.image} schema={schema}>
   <PageHero
     as="p"
+    size="compact"
     title="Vores fagområder"
     text="Vi dækker en bred vifte af social- og sundhedsfaglige indsatser – fra dagtilbud til ældreområdet."
     image="hjerte"
     imageAlt=""
   />
 
-  <section class="bg-mist py-10 sm:py-14">
+  <section class="bg-mist py-8 sm:py-10 lg:pb-20">
     <div class="container-page grid gap-8 lg:grid-cols-12 lg:gap-8">
       <!-- Menu med fagområder -->
       <nav aria-label="Fagområder" class="order-2 lg:order-1 lg:col-span-4 xl:col-span-3">
         <p class="mb-3 font-bold text-ink lg:hidden">Se også vores andre fagområder</p>
-        <ul class="space-y-2.5 lg:sticky lg:top-28">
+        <ul class="space-y-2.5 lg:sticky lg:top-32">
           {
             areas.map((a, i) => {
               const current = a.slug === area.slug;
@@ -75,15 +72,15 @@ const schema = {
                     href={withBase(`/fagomraader/${a.slug}`)}
                     aria-current={current ? 'page' : undefined}
                     class:list={[
-                      'group flex items-center gap-3 rounded-xl px-4 py-3 font-bold shadow-soft ring-1 transition-colors',
+                      'group flex items-center gap-3.5 rounded-xl px-4 py-3.5 text-[1.05rem] font-bold shadow-soft ring-1 transition-colors',
                       current
                         ? 'bg-brand-700 text-white ring-brand-700'
-                        : 'bg-white text-ink ring-line hover:bg-mint hover:ring-brand-200',
+                        : 'bg-mint text-ink ring-brand-100 hover:bg-brand-100 hover:ring-brand-200',
                     ]}
                   >
                     <Icon
                       name={a.icon}
-                      class:list={['size-7 shrink-0', current ? 'text-white' : 'text-brand-700']}
+                      class:list={['size-9 shrink-0', current ? 'text-white' : 'text-brand-700']}
                       strokeWidth={1.6}
                     />
                     <span class="flex-1 leading-snug">
@@ -103,18 +100,18 @@ const schema = {
       </nav>
 
       <!-- Indhold -->
-      <div class="order-1 space-y-6 lg:order-2 lg:col-span-8 xl:col-span-9">
+      <div class="order-1 lg:order-2 lg:col-span-8 xl:col-span-9">
         <article class="card p-6 sm:p-8" data-reveal>
           <header class="flex items-center gap-4">
-            <span class="inline-flex size-14 shrink-0 items-center justify-center rounded-xl bg-mint text-brand-700 ring-1 ring-brand-100">
-              <Icon name={area.icon} class="size-8" strokeWidth={1.5} />
+            <span class="inline-flex size-16 shrink-0 items-center justify-center rounded-xl bg-mint text-brand-700 ring-1 ring-brand-100">
+              <Icon name={area.icon} class="size-10" strokeWidth={1.5} />
             </span>
-            <h1 class="rule text-[1.6rem] leading-tight font-bold sm:text-[2rem]">{number}. {area.title}</h1>
+            <h1 class="rule text-[1.6rem] leading-tight font-extrabold sm:text-[2.1rem]">{number}. {area.title}</h1>
           </header>
 
-          <div class="mt-7 grid gap-7 md:grid-cols-2 md:gap-8">
+          <div class="mt-6 grid items-start gap-7 md:grid-cols-[5fr_7fr] md:gap-8">
             <div class="prose-text space-y-4 text-[1.08rem]">
-              <p class="font-semibold text-ink">{area.lead}</p>
+              <p class="text-ink">{area.lead}</p>
               {area.body.map((p) => <p>{p}</p>)}
             </div>
             <div>
@@ -122,8 +119,9 @@ const schema = {
                 name={area.image}
                 alt={area.imageAlt}
                 priority
-                class="aspect-[4/3] w-full rounded-xl object-cover"
-                sizes="(min-width: 1216px) 420px, (min-width: 768px) 45vw, 100vw"
+                class="w-full rounded-xl object-cover md:max-h-[17rem]"
+                style="object-position: center 40%"
+                sizes="(min-width: 1408px) 560px, (min-width: 768px) 40vw, 100vw"
                 widths={[480, 720, 960, 1280]}
               />
             </div>
@@ -182,74 +180,7 @@ const schema = {
             <a href="https://www.retsinformation.dk" rel="noopener" class="text-link font-medium">retsinformation.dk</a>.
           </p>
         </article>
-
-        <div class="grid gap-6 md:grid-cols-2">
-          <section class="card p-6 sm:p-7" aria-labelledby="opgaver-titel" data-reveal>
-            <h2 id="opgaver-titel" class="text-xl font-bold">Det kan vores vikarer hjælpe med</h2>
-            <Checklist items={area.tasks} class="mt-5" />
-          </section>
-          <section class="card p-6 sm:p-7" aria-labelledby="steder-titel" data-reveal>
-            <h2 id="steder-titel" class="text-xl font-bold">Vi leverer vikarer til</h2>
-            <ul class="mt-5 flex flex-wrap gap-2">
-              {area.workplaces.map((w) => <li class="rounded-lg bg-mint px-3.5 py-1.5 font-semibold text-brand-800">{w}</li>)}
-            </ul>
-          </section>
-        </div>
-
-        <aside class="flex flex-col gap-6 rounded-xl bg-pine-800 p-6 text-white sm:p-8 md:flex-row md:items-center md:justify-between" data-reveal>
-          <div>
-            <h2 class="text-2xl font-bold text-white">Mangler I en vikar?</h2>
-            <p class="mt-1.5 max-w-lg leading-snug text-white/80">
-              Fortæl os om jeres behov inden for {area.title.toLowerCase()} – så finder vi den rette vikar.
-            </p>
-          </div>
-          <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <a href={withBase('/bestil-vikar')} class="btn btn-light">
-              <Icon name="calendarDays" class="size-5" />
-              Bestil en vikar
-            </a>
-            <a href={phoneHref} class="btn text-white ring-1 ring-white/40 ring-inset hover:bg-white/10">
-              <Icon name="phone" class="size-4" />
-              {site.phone}
-            </a>
-          </div>
-        </aside>
-
-        <nav aria-label="Forrige og næste fagområde" class="grid gap-4 sm:grid-cols-2">
-          {
-            prev ? (
-              <a
-                href={withBase(`/fagomraader/${prev.slug}`)}
-                class="group flex items-center gap-3 rounded-xl bg-white p-4 ring-1 ring-line transition-colors hover:ring-brand-300"
-              >
-                <Icon name="arrowLeft" class="size-5 text-brand-600 transition-transform group-hover:-translate-x-0.5" />
-                <span>
-                  <span class="block text-sm text-muted">Forrige</span>
-                  <span class="font-bold">{prev.title}</span>
-                </span>
-              </a>
-            ) : (
-              <span />
-            )
-          }
-          {
-            next && (
-              <a
-                href={withBase(`/fagomraader/${next.slug}`)}
-                class="group flex items-center justify-end gap-3 rounded-xl bg-white p-4 text-right ring-1 ring-line transition-colors hover:ring-brand-300"
-              >
-                <span>
-                  <span class="block text-sm text-muted">Næste</span>
-                  <span class="font-bold">{next.title}</span>
-                </span>
-                <Icon name="arrowRight" class="size-5 text-brand-600 transition-transform group-hover:translate-x-0.5" />
-              </a>
-            )
-          }
-        </nav>
       </div>
     </div>
   </section>
-
-  <ContactBand class="py-14 sm:py-20" />
 </BaseLayout>

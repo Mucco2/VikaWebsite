@@ -18,14 +18,14 @@ const items: { icon: IconName; title: string; text: string }[] = [
 ];
 ---
 
-<div class:list={['rounded-2xl bg-pine-800 px-6 py-8 text-white sm:px-10', className]} data-reveal>
+<div class:list={['rounded-2xl bg-pine-800 px-6 py-6 text-white sm:px-8', className]} data-reveal>
   <ul class="grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/15">
     {
       items.map((item) => (
-        <li class="flex items-start gap-5 md:px-8 md:first:pl-0 md:last:pr-0">
-          <Icon name={item.icon} class="size-11 shrink-0 text-white" strokeWidth={1.4} />
+        <li class="flex items-center gap-4 md:px-6 md:first:pl-0 md:last:pr-0">
+          <Icon name={item.icon} class="size-12 shrink-0 text-white" strokeWidth={1.4} />
           <div>
-            <h3 class="text-lg font-bold text-white">{item.title}</h3>
+            <h3 class="text-[1.15rem] font-bold text-white">{item.title}</h3>
             <p class="mt-1 leading-snug text-white/80">{item.text}</p>
           </div>
         </li>

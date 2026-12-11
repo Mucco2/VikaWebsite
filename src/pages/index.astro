@@ -4,30 +4,10 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Img from '../components/Img.astro';
 import AreaTiles from '../components/AreaTiles.astro';
-import AreaCard from '../components/AreaCard.astro';
 import ValuesBand from '../components/ValuesBand.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ContactBand from '../components/ContactBand.astro';
-import { site, areas, phoneHref, withBase } from '../config/site';
-
-const paths = [
-  {
-    icon: 'calendarCheck',
-    eyebrow: 'Til institutioner',
-    title: 'Mangler I en vikar?',
-    text: 'Fortæl os, hvad I har brug for – en enkelt vagt, et længere vikariat eller en fast aftale. Vi finder en vikar med de rette kompetencer.',
-    href: '/bestil-vikar',
-    label: 'Bestil en vikar',
-  },
-  {
-    icon: 'usersGroup',
-    eyebrow: 'Til vikarer',
-    title: 'Vil du gøre en forskel?',
-    text: 'Bliv en del af vores netværk af engagerede fagfolk. Du vælger selv, hvornår og hvor meget du vil arbejde.',
-    href: '/bliv-vikar',
-    label: 'Bliv vikar',
-  },
-] as const;
+import { withBase } from '../config/site';
 ---
 
 <BaseLayout image="forside-hero">
@@ -37,48 +17,39 @@ const paths = [
     title="Faglige vikarer til social- og sundhedsområdet"
     text="Fleksible, kompetente og engagerede vikarer – når I har brug for ekstra hænder, specialiseret faglighed eller en stabil bemanding."
     image="forside-hero"
-    imageAlt="Smilende medarbejder i en hyggelig samtale med en mand i en sofa"
-    imagePosition="center 40%"
+    imageAlt="Smilende medarbejder i en varm samtale med en ældre mand"
   >
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <a href={withBase('/bestil-vikar')} class="btn btn-primary">
+      <a href={withBase('/bestil-vikar')} class="btn btn-lg btn-primary">
         <Icon name="calendarDays" class="size-5" />
         Bestil en vikar
       </a>
-      <a href={withBase('/bliv-vikar')} class="btn btn-outline">
+      <a href={withBase('/bliv-vikar')} class="btn btn-lg btn-outline">
         <Icon name="usersGroup" class="size-5 text-brand-700" />
         Bliv vikar
       </a>
     </div>
-    <p class="mt-7 flex items-center gap-3 text-muted">
-      <span class="inline-flex size-9 items-center justify-center rounded-full bg-mint text-brand-700">
-        <Icon name="clock" class="size-[1.1rem]" />
-      </span>
-      <span>
-        Vi har åbent døgnet rundt – ring på <a href={phoneHref} class="text-link">{site.phone}</a>
-      </span>
-    </p>
   </PageHero>
 
   <!-- Fagområder som fliser -->
-  <section class="pt-10 pb-6 sm:pt-12" aria-label="Vores fagområder">
+  <section class="pt-6 pb-4 sm:pt-7" aria-label="Vores fagområder">
     <div class="container-page">
       <AreaTiles />
     </div>
   </section>
 
   <!-- Tre styrker -->
-  <section class="py-6" aria-label="Det kan I forvente af os">
+  <section class="py-3" aria-label="Det kan I forvente af os">
     <div class="container-page">
       <ValuesBand />
     </div>
   </section>
 
   <!-- Hvem er vi? -->
-  <section class="py-12 sm:py-16" aria-labelledby="hvem-titel">
+  <section class="py-6 sm:py-8" aria-labelledby="hvem-titel">
     <div class="container-page">
       <div class="grid items-center overflow-hidden rounded-2xl bg-mist lg:grid-cols-[2fr_3fr]" data-reveal>
-        <div class="relative aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[16rem]">
+        <div class="relative aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[11rem]">
           <Img
             name="haender"
             alt="Flere hænder lagt oven på hinanden som tegn på fællesskab"
@@ -88,7 +59,7 @@ const paths = [
           />
           <div class="absolute inset-y-0 right-0 hidden w-1/3 bg-gradient-to-r from-transparent to-mist lg:block"></div>
         </div>
-        <div class="flex flex-col gap-6 p-7 sm:p-10 xl:flex-row xl:items-center xl:justify-between xl:gap-10">
+        <div class="flex flex-col gap-6 p-7 sm:p-8 xl:flex-row xl:items-center xl:justify-between xl:gap-10">
           <div class="border-l-[3px] border-brand-500 pl-5">
             <h2 id="hvem-titel" class="h2">Hvem er vi?</h2>
             <p class="prose-text mt-3 max-w-md">
@@ -106,63 +77,14 @@ const paths = [
   </section>
 
   <!-- Vores fagområder -->
-  <section class="bg-mist py-16 sm:py-24" aria-labelledby="fag-titel">
+  <section class="bg-mist py-10 sm:py-12" aria-labelledby="fag-titel">
     <div class="container-page">
       <SectionHeading
         id="fag-titel"
         title="Vores fagområder"
-        text="Vi dækker en bred vifte af social- og sundhedsfaglige indsatser – fra dagtilbud til ældreområdet."
         align="center"
       />
-      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          areas.map((area, i) => (
-            <li data-reveal>
-              <AreaCard area={area} number={i + 1} />
-            </li>
-          ))
-        }
-        <li data-reveal>
-          <a
-            href={withBase('/bestil-vikar')}
-            class="group flex h-full min-h-72 flex-col justify-end rounded-xl bg-brand-600 p-7 text-white shadow-soft transition-colors hover:bg-brand-700"
-          >
-            <span class="inline-flex size-12 items-center justify-center rounded-xl bg-white/15">
-              <Icon name="calendarCheck" class="size-6" />
-            </span>
-            <h3 class="mt-5 text-xl font-bold text-white">Mangler I en vikar?</h3>
-            <p class="mt-2 leading-snug text-white/85">
-              Fortæl os om jeres behov – så finder vi den rette vikar, ofte med kort varsel.
-            </p>
-            <span class="mt-5 inline-flex items-center gap-1.5 font-semibold">
-              Bestil en vikar
-              <Icon name="arrowRight" class="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Til institutioner / til vikarer -->
-  <section class="pt-16 sm:pt-24" aria-label="Kom i gang">
-    <div class="container-page grid gap-5 md:grid-cols-2">
-      {
-        paths.map((p) => (
-          <div class="card flex flex-col p-7 sm:p-9" data-reveal>
-            <span class="icon-tile">
-              <Icon name={p.icon} class="size-6" strokeWidth={1.6} />
-            </span>
-            <p class="eyebrow mt-6">{p.eyebrow}</p>
-            <h2 class="h3 mt-1 text-2xl sm:text-[1.6rem]">{p.title}</h2>
-            <p class="prose-text mt-3 flex-1">{p.text}</p>
-            <a href={withBase(p.href)} class="btn btn-primary mt-7 self-start">
-              {p.label}
-              <Icon name="arrowRight" class="size-4" />
-            </a>
-          </div>
-        ))
-      }
+      <AreaTiles variant="line" class="mt-8" />
     </div>
   </section>
 
